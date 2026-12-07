@@ -1,2 +1,6 @@
 node_modules
 .env
+.database/.agents
+.database/.claude
+node_modules/
+dist/
