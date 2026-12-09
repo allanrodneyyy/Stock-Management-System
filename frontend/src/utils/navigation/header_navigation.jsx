@@ -1,13 +1,26 @@
+import { MdOutlineDashboard } from "react-icons/md";
+import { MdOutlineWarehouse } from "react-icons/md";
+import { LuBox } from "react-icons/lu";
+import { BsBoxSeam } from "react-icons/bs";
+
 export const header_navigation = [{
   id: 0,
   name: 'Dashboard',
-  link: '/dashboard'
+  link: '/dashboard',
+  icon: <MdOutlineDashboard size={22} />
 }, {
   id: 1,
-  name: 'Products',
-  link: '/products'
+  name: 'Storage',
+  link: '/storage',
+  icon: <MdOutlineWarehouse size={22} />
 }, {
   id: 2,
+  name: 'Products',
+  link: '/products',
+  icon: <LuBox size={20} />
+}, , {
+  id: 3,
   name: 'Stock Management',
-  link: '/stock_management'
+  link: '/stock_management',
+  icon: <BsBoxSeam size={20} />
 }]

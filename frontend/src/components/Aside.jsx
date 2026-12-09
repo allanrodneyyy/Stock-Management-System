@@ -1,6 +1,25 @@
 import { header_navigation } from "../utils/navigation/header_navigation";
 
+
 function Aside({ showHamburgerIcon }) {
+
+  function NavItem() {
+    return (
+      <>
+        {header_navigation.map((nav) =>
+          <p key={nav.id} className="
+            flex items-center gap-3
+            rounded-xl
+            px-2 py-4
+            hover:cursor-pointer
+            hover:bg-blue-50">
+            {nav?.icon}
+            {nav.name}
+          </p>
+        )}
+      </>
+    )
+  }
 
   return (
     <>
@@ -14,12 +33,7 @@ function Aside({ showHamburgerIcon }) {
         border-r-gray-300 border-r 
         z-30 bg-white w-1/6">
         <div className="flex flex-col">
-          {header_navigation.map((nav) =>
-            <p className="p-2 
-            hover:cursor-pointer">
-              {nav.name}
-            </p>
-          )}
+          <NavItem />
         </div>
       </aside>
 
@@ -33,9 +47,7 @@ function Aside({ showHamburgerIcon }) {
         border-r-gray-300 border-r 
         z-30 bg-white w-[80%] " >
           <div className="flex flex-col">
-            {header_navigation.map((nav) =>
-              <p>{nav.name}</p>
-            )}
+            <NavItem />
           </div>
 
         </aside >
