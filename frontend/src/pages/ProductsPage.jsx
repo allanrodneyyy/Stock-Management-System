@@ -3,7 +3,9 @@ function ProductsPage() {
 
   return (
     <>
-      <p>Products Page Working</p>
+      <div className="">
+        <p>Sample</p>
+      </div>
     </>
   )
 }

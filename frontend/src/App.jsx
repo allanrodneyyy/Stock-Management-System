@@ -10,12 +10,13 @@ function App() {
 
   return (
     <>
-      <div className=''>
-        <Header setShowHamburgerIcon={setShowHamburgerIcon} />
+      <Header setShowHamburgerIcon={setShowHamburgerIcon} />
+      <div className='flex'>
         <Aside showHamburgerIcon={showHamburgerIcon} />
         <Routes>
           <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
         </Routes>
+
       </div>
 
 
