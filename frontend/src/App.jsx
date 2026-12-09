@@ -10,15 +10,14 @@ function App() {
 
   return (
     <>
-      <div className='flex sm:static relative'>
+      <div className=''>
         <Header setShowHamburgerIcon={setShowHamburgerIcon} />
         <Aside showHamburgerIcon={showHamburgerIcon} />
-      </div>
-      <div>
         <Routes>
           <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
         </Routes>
       </div>
+
 
     </>
   )

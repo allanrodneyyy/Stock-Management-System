@@ -14,7 +14,7 @@ function Aside({ showHamburgerIcon, setShowHamburgerIcon }) {
 
   function NavItem() {
     return (
-      <>
+      <div className="flex-1">
         {header_navigation.map((nav) =>
           <p key={nav.id} className="
             flex items-center gap-3
@@ -22,23 +22,21 @@ function Aside({ showHamburgerIcon, setShowHamburgerIcon }) {
             px-2 py-4
             hover:cursor-pointer
             hover:bg-blue-50"
-
             onClick={() => handleNavigate(nav.link, nav.id)}
           >
             {nav?.icon}
             {nav.name}
           </p>
         )}
-      </>
+      </div>
     )
   }
 
   return (
     <>
-
-      <aside className="absolute 
-         flex-col
-         hidden sm:flex
+      <aside className=" 
+        flex-col
+        hidden sm:flex
         top-13
         px-5 py-5 
         min-h-screen 
@@ -49,11 +47,9 @@ function Aside({ showHamburgerIcon, setShowHamburgerIcon }) {
         </div>
       </aside>
 
-
       {showHamburgerIcon &&
-        <aside className="absolute 
+        <aside className=" 
         sm:hidden flex flex-col
-        top-13
         px-5 py-5 
         min-h-screen 
         border-r-gray-300 border-r 
@@ -62,8 +58,7 @@ function Aside({ showHamburgerIcon, setShowHamburgerIcon }) {
             <NavItem />
           </div>
 
-        </aside >
-      }
+        </aside >}
     </>
   )
 
