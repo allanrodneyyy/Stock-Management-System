@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
-import { Routes } from 'react-router'
+import { Route, Routes } from 'react-router'
 import Aside from './components/Aside.jsx'
+import ProductsPage from './pages/ProductsPage.jsx'
 
 function App() {
   const [showHamburgerIcon, setShowHamburgerIcon] = useState(false);
@@ -14,8 +15,9 @@ function App() {
         <Aside showHamburgerIcon={showHamburgerIcon} />
       </div>
       <div>
-        {/* <Routes>
-        </Routes> */}
+        <Routes>
+          <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
+        </Routes>
       </div>
 
     </>
