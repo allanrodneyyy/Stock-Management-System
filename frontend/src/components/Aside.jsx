@@ -1,7 +1,16 @@
+import { useNavigate } from "react-router";
 import { header_navigation } from "../utils/navigation/header_navigation";
 
 
-function Aside({ showHamburgerIcon }) {
+function Aside({ showHamburgerIcon, setShowHamburgerIcon }) {
+
+  const navigate = useNavigate();
+
+
+  const handleNavigate = (link, id) => {
+    navigate(link);
+    setShowHamburgerIcon(false);
+  }
 
   function NavItem() {
     return (
@@ -12,7 +21,10 @@ function Aside({ showHamburgerIcon }) {
             rounded-xl
             px-2 py-4
             hover:cursor-pointer
-            hover:bg-blue-50">
+            hover:bg-blue-50"
+
+            onClick={() => handleNavigate(nav.link, nav.id)}
+          >
             {nav?.icon}
             {nav.name}
           </p>
