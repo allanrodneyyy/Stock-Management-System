@@ -16,7 +16,6 @@ function App() {
         <Routes>
           <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
         </Routes>
-
       </div>
 
 
