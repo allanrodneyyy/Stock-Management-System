@@ -33,8 +33,8 @@ function ProductsPage() {
   }]
 
   return (
-    <section className="w-full p-5 space-y-3 bg-gray-100">
-      <div className="flex flex-row justify-between items-center flex-wrap gap-2">
+    <section className="p-5 flex-1 space-y-5 bg-gray-100">
+      <div className="flex flex-row justify-between items-center">
         <div className="">
           <Title titleName={'Products'} />
           <Subtitle subtitle={'Manage your product'} />
@@ -44,7 +44,7 @@ function ProductsPage() {
       </div>
 
       <div className="">
-        <div className="w-[70%] sm:w-[30%] border 
+        <div className="w-10/12 sm:w-1/4 border 
         border-gray-300 flex items-center px-2 py-1.5 gap-2 rounded-lg
         bg-gray-200">
           <CiSearch size={22} color="gray" />
@@ -65,6 +65,9 @@ function ProductsPage() {
           </tbody>
         </table>
       </div>
+
+
+
     </section>
   )
 }
