@@ -11,12 +11,11 @@ function App() {
   return (
     <>
       <Header setShowHamburgerIcon={setShowHamburgerIcon} />
-      <div className='flex'>
+      <div className='flex min-h-screen sm:static relative'>
         <Aside showHamburgerIcon={showHamburgerIcon} />
         <Routes>
           <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
         </Routes>
-
       </div>
 
 

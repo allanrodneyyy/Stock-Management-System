@@ -36,7 +36,7 @@ function Aside({ showHamburgerIcon, setShowHamburgerIcon }) {
     <>
       <aside className=" 
         flex-col
-        hidden sm:flex
+        hidden lg:flex
         top-13
         px-5 py-5 
         min-h-screen 
@@ -49,7 +49,8 @@ function Aside({ showHamburgerIcon, setShowHamburgerIcon }) {
 
       {showHamburgerIcon &&
         <aside className=" 
-        sm:hidden flex flex-col
+        lg:hidden flex flex-col
+        absolute
         px-5 py-5 
         min-h-screen 
         border-r-gray-300 border-r 
