@@ -24,7 +24,7 @@ function ProductsPage() {
           <Subtitle subtitle={'Manage your product'} />
         </div>
 
-        <Buttons action={'add'} title={'Add Product'} handleOpenModal={handleOpenModal} />
+        <Buttons action={'add'} title={'Add Product'} event={handleOpenModal} />
 
         {/* <button onClick={() => { setIsModalOpen(true); addProductModalRef.current.showModal() }}>Add</button> */}
 

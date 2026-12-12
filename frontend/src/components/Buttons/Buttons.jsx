@@ -1,6 +1,10 @@
 import { MdAdd } from "react-icons/md";
+import { useFormStatus } from 'react-dom';
 
-function Buttons({ title, action, handleOpenModal }) {
+function Buttons({ action, title, event }) {
+
+  // const status = useFormStatus();
+
   let icon = '';
   let baseStyle = 'flex items-center px-3 py-2 text-sm gap-4 rounded-lg hover:cursor-pointer'
 
@@ -13,14 +17,12 @@ function Buttons({ title, action, handleOpenModal }) {
   }
 
 
-
-
   return (
     <button className={`${baseStyle}`}
-      onClick={(e) => { e.preventDefault(); handleOpenModal() }}>
+      onClick={(e) => { e.preventDefault(); event(e); }}>
       {icon}
       {title}
-    </button>
+    </button >
   )
 }
 
