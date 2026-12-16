@@ -9,5 +9,15 @@ function Labels({ text, labelFor, isRequired }) {
   )
 }
 
+function ErrorLabel({ text }) {
 
-export default Labels;
+  return (
+    <div className="flex items-center gap-2">
+      <label className="text-xs text-red-500">{text}</label>
+    </div>
+
+  )
+}
+
+
+export default { Labels, ErrorLabel };

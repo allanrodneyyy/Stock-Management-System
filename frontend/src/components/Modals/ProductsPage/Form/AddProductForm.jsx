@@ -3,9 +3,14 @@ import Labels from "../../../Labels/Labels";
 import Buttons from "../../../Buttons/Buttons";
 
 
-function AddProductForm(handleCloseModal, productNameRef) {
+function AddProductForm({ setIsModalOpen, productNameRef, productNameError, skuNameRef, skuError }) {
+
   const { data, pending } = useFormStatus();
 
+  const handleCloseModal = (e) => {
+    e.preventDefault();
+    setIsModalOpen(false);
+  }
 
   return (
     <>
@@ -20,26 +25,31 @@ function AddProductForm(handleCloseModal, productNameRef) {
       </header>
       <section className="grid grid-cols-2 gap-y-2 gap-x-4 mb-5">
         <div className="space-y-0.5">
-          <Labels text={"Product Name"} labelFor={"product_name"} isRequired={true} />
+          <Labels.Labels text={"Product Name"} labelFor={"product_name"} isRequired={true} />
           <input className="
             bg-gray-100
             w-full focus:outline-3 focus:outline-gray-400 
             border-gray-300
             border rounded py-1 px-2" type="text" name="product_name" id=""
             ref={productNameRef} />
+
+          {productNameError && <Labels.ErrorLabel text={'Please enter a product name'} />}
         </div>
         <div className="space-y-0.5">
-          <Labels text={"SKU"} labelFor={"sku"} isRequired={true} />
+          <Labels.Labels text={"SKU"} labelFor={"sku"} isRequired={true} />
           <input className="
             bg-gray-100
             w-full focus:outline-3 focus:outline-gray-400 
             border-gray-300
             border rounded py-1 px-2
             placeholder:text-sm" type="text" name="sku" id=""
-            placeholder="eg., SKU-001" />
+            placeholder="eg., SKU-001"
+            ref={skuNameRef} />
+
+          {skuError && <Labels.ErrorLabel text={'Please enter sku'} />}
         </div>
         <div className="col-span-2 space-y-0.5">
-          <Labels text={"Category"} labelFor={"category"} />
+          <Labels.Labels text={"Category"} labelFor={"category"} />
           <input className="
             bg-gray-100
             w-full focus:outline-3 focus:outline-gray-400 
@@ -49,7 +59,7 @@ function AddProductForm(handleCloseModal, productNameRef) {
             placeholder="e.g., Food" />
         </div>
         <div className="col-span-2 space-y-0.5">
-          <Labels text={"Notes"} labelFor={"notes"} />
+          <Labels.Labels text={"Notes"} labelFor={"notes"} />
           <textarea name="notes" id="notes" className="
             bg-gray-100
             w-full focus:outline-3 focus:outline-gray-400 
