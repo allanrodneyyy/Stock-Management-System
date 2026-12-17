@@ -2,15 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import axios from 'axios';
 import AddProductForm from "./Form/AddProductForm";
 import { useFormStatus } from "react-dom";
+import { Toast } from "../../../utils/toast/toast";
+import { ToastContainer, Slide } from "react-toastify";
 
 
 function AddProductModal({ setIsModalOpen, addProductModalRef }) {
 
+  const toast = new Toast();
   const productNameRef = useRef(null);
   const skuNameRef = useRef(null);
 
   const [productNameError, setProductNameError] = useState(false);
   const [skuError, setSkuError] = useState(false);
+  const [buttonLoading, setButtonLoading] = useState(false);
 
   useEffect(() => {
     addProductModalRef.current.showModal();
@@ -27,8 +31,8 @@ function AddProductModal({ setIsModalOpen, addProductModalRef }) {
     const validatedDataResult = validateProductData(newProductData);
 
     if (validatedDataResult) {
-      // const response = await axios.post('/api/products', validatedDataResult);
-      // console.log(response);
+      setButtonLoading(true);
+      submitProduct(validatedDataResult, e.target);
     }
 
   }
@@ -62,9 +66,16 @@ function AddProductModal({ setIsModalOpen, addProductModalRef }) {
 
   }
 
-  // function submitProduct(datas) {
-  //   const response = axios.post('/api/products', datas);
-  // }
+  async function submitProduct(datas, form) {
+
+    const response = await axios.post('/api/products', datas);
+    if (response) {
+      setButtonLoading(false);
+      toast.success('Successfully created a product');
+      form.reset();
+    }
+
+  }
 
 
 
@@ -77,11 +88,12 @@ function AddProductModal({ setIsModalOpen, addProductModalRef }) {
           productNameError={productNameError}
           skuNameRef={skuNameRef}
           skuError={skuError}
+          buttonLoading={buttonLoading}
         />
 
       </form >
-
     </dialog >
+
   )
 }
 

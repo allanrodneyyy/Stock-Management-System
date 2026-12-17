@@ -5,6 +5,7 @@ import Title from "../components/Title/Title";
 import { CiSearch } from "react-icons/ci";
 import AddProductModal from "../components/Modals/ProductsPage/AddProductModal.jsx";
 import theads from "../utils/ProductsPage/theads";
+import { Slide, ToastContainer } from "react-toastify";
 
 function ProductsPage() {
 
@@ -39,6 +40,21 @@ function ProductsPage() {
           <input type="text" className="w-full outline-0 placeholder:text-sm" name="" id="" placeholder="Search products..." />
         </div>
       </div>
+
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss={false}
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Slide}
+      />
 
 
 

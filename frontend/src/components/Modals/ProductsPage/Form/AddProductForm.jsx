@@ -4,7 +4,7 @@ import Buttons from "../../../Buttons/Buttons";
 import { MdAdd } from "react-icons/md";
 
 
-function AddProductForm({ setIsModalOpen, productNameRef, productNameError, skuNameRef, skuError }) {
+function AddProductForm({ setIsModalOpen, productNameRef, productNameError, skuNameRef, skuError, buttonLoading }) {
 
   const handleCloseModal = (e) => {
     e.preventDefault();
@@ -16,9 +16,9 @@ function AddProductForm({ setIsModalOpen, productNameRef, productNameError, skuN
 
     return (
       <>
-        <button className="flex items-center px-3 py-2 text-sm gap-4 rounded-lg hover:cursor-pointer text-white bg-black font-semibold" type="submit" disabled={pending}>
+        <button className="flex items-center px-3 py-2 text-sm gap-4 rounded-lg hover:cursor-pointer text-white bg-black font-semibold" type="submit" disabled={buttonLoading}>
           <MdAdd />
-          <p>{pending ? 'Creating product' : 'Add Product'}</p>
+          <p>{buttonLoading ? 'Creating product' : 'Add Product'}</p>
         </button>
       </>
 
