@@ -16,7 +16,6 @@ router.get('/', async (req, res) => {
 });
 
 router.post('/', checkSchema(postTransaction), async (req, res) => {
-  console.log(req.body);
   const schemaResult = validationResult(req);
   if (!schemaResult.isEmpty())
     return res.status(404).json({ message: schemaResult.array() });
@@ -24,7 +23,6 @@ router.post('/', checkSchema(postTransaction), async (req, res) => {
   const data = matchedData(req);
 
   const created = await db.orm.public.Product.create(data);
-
 
   res.status(200).json(created);
 })

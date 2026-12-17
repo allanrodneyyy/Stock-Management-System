@@ -1,7 +1,7 @@
 import { MdAdd } from "react-icons/md";
 import { useFormStatus } from 'react-dom';
 
-function Buttons({ action, title, event }) {
+function Buttons({ action, title, event, inForm }) {
 
   // const status = useFormStatus();
 
@@ -18,8 +18,8 @@ function Buttons({ action, title, event }) {
 
 
   return (
-    <button className={`${baseStyle}`}
-      onClick={(e) => { e.preventDefault(); event(e); }}>
+    <button className={`${baseStyle}`} type="submit"
+      onClick={(e) => { e.preventDefault(); event(e) }}>
       {icon}
       {title}
     </button >

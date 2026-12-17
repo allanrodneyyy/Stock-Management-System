@@ -1,16 +1,31 @@
 import { useFormStatus } from "react-dom";
 import Labels from "../../../Labels/Labels";
 import Buttons from "../../../Buttons/Buttons";
+import { MdAdd } from "react-icons/md";
 
 
 function AddProductForm({ setIsModalOpen, productNameRef, productNameError, skuNameRef, skuError }) {
-
-  const { data, pending } = useFormStatus();
 
   const handleCloseModal = (e) => {
     e.preventDefault();
     setIsModalOpen(false);
   }
+
+  const SubmitButton = () => {
+    const { data, pending } = useFormStatus();
+
+    return (
+      <>
+        <button className="flex items-center px-3 py-2 text-sm gap-4 rounded-lg hover:cursor-pointer text-white bg-black font-semibold" type="submit" disabled={pending}>
+          <MdAdd />
+          <p>{pending ? 'Creating product' : 'Add Product'}</p>
+        </button>
+      </>
+
+    )
+  }
+
+
 
   return (
     <>
@@ -36,45 +51,42 @@ function AddProductForm({ setIsModalOpen, productNameRef, productNameError, skuN
           {productNameError && <Labels.ErrorLabel text={'Please enter a product name'} />}
         </div>
         <div className="space-y-0.5">
-          <Labels.Labels text={"SKU"} labelFor={"sku"} isRequired={true} />
+          <Labels.Labels text={"SKU"} labelFor={"product_sku"} isRequired={true} />
           <input className="
             bg-gray-100
             w-full focus:outline-3 focus:outline-gray-400 
             border-gray-300
             border rounded py-1 px-2
-            placeholder:text-sm" type="text" name="sku" id=""
+            placeholder:text-sm" type="text" name="product_sku" id=""
             placeholder="eg., SKU-001"
             ref={skuNameRef} />
 
           {skuError && <Labels.ErrorLabel text={'Please enter sku'} />}
         </div>
         <div className="col-span-2 space-y-0.5">
-          <Labels.Labels text={"Category"} labelFor={"category"} />
+          <Labels.Labels text={"Category"} labelFor={"product_category"} />
           <input className="
             bg-gray-100
             w-full focus:outline-3 focus:outline-gray-400 
             border-gray-300
             border rounded py-1 px-2
-            placeholder:text-sm" type="text" name="category" id=""
+            placeholder:text-sm" type="text" name="product_category" id=""
             placeholder="e.g., Food" />
         </div>
         <div className="col-span-2 space-y-0.5">
-          <Labels.Labels text={"Notes"} labelFor={"notes"} />
-          <textarea name="notes" id="notes" className="
+          <Labels.Labels text={"Notes"} labelFor={"product_notes"} />
+          <textarea name="product_notes" id="notes" className="
             bg-gray-100
             w-full focus:outline-3 focus:outline-gray-400 
             border-gray-300
             border rounded py-1 px-2 resize-none"></textarea>
         </div>
       </section>
-      <p>
-        {data ? data?.get("username") : null}
-      </p>
 
       <footer className="flex justify-end gap-2">
         <Buttons title={"Cancel"} action={'cancel'} event={handleCloseModal} />
-        <button className="border" type="submit">Add Product</button>
-        {/* <Buttons title={"Add Product"} action={'add'} /> */}
+        <SubmitButton />
+        {/* <Buttons title={pending ? "Creating product" : "Add Product"} action={'add'} inForm={true} /> */}
       </footer>
     </>
   )
