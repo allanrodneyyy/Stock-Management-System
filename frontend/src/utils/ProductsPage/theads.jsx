@@ -1,4 +1,4 @@
-const theads = [{
+const normalView = [{
   id: 0,
   name: 'Product Name',
   align: 'text-left'
@@ -11,7 +11,8 @@ const theads = [{
   name: "Category"
 }, {
   id: 3,
-  name: "Description"
+  name: "Description",
+  align: 'text-left'
 }, {
   id: 4,
   name: "Total Stock",
@@ -22,8 +23,27 @@ const theads = [{
   align: 'text-right'
 }, {
   id: 6,
-  name: "Actions"
+  name: "Actions",
+  align: 'text-right'
+}]
+
+const mobileView = [{
+  id: 0,
+  name: 'Product Name',
+  align: 'text-left'
+}, {
+  id: 1,
+  name: "SKU",
+  align: 'text-center'
+}, {
+  id: 4,
+  name: "Total Stock",
+  align: 'text-right'
+}, {
+  id: 6,
+  name: "Actions",
+  align: 'text-right'
 }]
 
 
-export default theads;
+export default { normalView, mobileView };

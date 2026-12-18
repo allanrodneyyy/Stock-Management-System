@@ -3,16 +3,11 @@ import { db } from '../prisma/db.ts';
 import { body, checkSchema, matchedData, validationResult } from 'express-validator';
 import postTransaction from '../validation_schemas/products/product_validation_schema.js';
 
-const products = [];
-
 const router = express.Router();
 
 router.get('/', async (req, res) => {
-  const user = db.orm.public.User.all();
-
-  await db.close();
-  res.status(200).json(user);
-
+  const products = await db.orm.public.Product.all();
+  res.status(200).json(products);
 });
 
 router.post('/', checkSchema(postTransaction), async (req, res) => {
