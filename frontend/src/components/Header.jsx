@@ -1,19 +1,32 @@
 import { header_navigation } from "../utils/navigation/header_navigation";
-import { GiHamburgerMenu } from "react-icons/gi";
+import { RxHamburgerMenu } from "react-icons/rx";
 
 function Header({ setShowHamburgerIcon }) {
+
+
+  function Title() {
+    return (
+      <p className="font-bold">Society Coffee Co.</p>
+    )
+  }
+
+
   return (
-    <div className="absolute flex items-center 
-    justify-between border border-b-gray-400 p-3
-    top-0 left-0 right-0">
-      <p>Society Coffee Co.</p>
-      <button className="sm:hidden block"
-        onClick={() => setShowHamburgerIcon(prev => !prev)}>
-        <GiHamburgerMenu />
-      </button>
+    <header className="w-full border border-gray-300 bg-white p-3.5">
+      <div className="hidden sm:flex justify-between items-center">
+        <Title />
+        <p>Icon</p>
+      </div>
 
+      <div className="sm:hidden flex gap-2">
+        <button className="sm:hidden block"
+          onClick={() => setShowHamburgerIcon(prev => !prev)}>
+          <RxHamburgerMenu />
+        </button>
+        <Title />
+      </div>
+    </header>
 
-    </div>
   )
 }
 

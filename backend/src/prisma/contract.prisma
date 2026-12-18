@@ -1,24 +1,33 @@
 // use prisma-8
 model User {
   id        Int                @id @default(autoincrement())
-  email     String             @unique
   username  String?
-  address   String?
   name      String?
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }
 
 model Product {
-  id           Int      @id @default(autoincrement())
-  product_sku  String
-  product_name String
-  date         DateTime @default(now()) @onCreate(now())
-  user         User     @relation(fields: [id], references: [id])
+  id               Int      @id @default(autoincrement())
+  product_sku      String
+  product_name     String
+  product_category String?
+  product_notes    String?
+  createdAt        DateTime @default(now()) @onCreate(now())
+  updatedAt        DateTime @default(now())
 }
 
 model Product_Quantity {
-  id         Int     @id @default(autoincrement())
-  product_id Product @relation(fields: [id], references: [id])
-  quantity   Int
+  id       Int @id @default(autoincrement())
+  quantity Int
+}
+
+model Notes {
+  id    Int     @id @default(autoincrement())
+  notes String?
+}
+
+model Category {
+  id       Int     @id @default(autoincrement())
+  category String?
 }

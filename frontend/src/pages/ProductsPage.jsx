@@ -1,10 +1,185 @@
+import { useEffect, useRef, useState } from "react";
+import Buttons from "../components/Buttons/Buttons";
+import Subtitle from "../components/Subtitle/Subtitle";
+import Title from "../components/Title/Title";
+import { CiSearch } from "react-icons/ci";
+import AddProductModal from "../components/Modals/ProductsPage/AddProductModal.jsx";
+import theads from "../utils/ProductsPage/theads";
+import { Slide, ToastContainer } from "react-toastify";
+import axios from "axios";
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
+
 function ProductsPage() {
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const addProductModalRef = useRef(null);
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  }
+
+  const loadProducts = async () => {
+    const response = await axios.get('/api/products');
+
+    if (parseInt(response.status) === 200) {
+      setIsLoading(false);
+      setProducts(response.data);
+    }
+  }
+
+  useEffect(() => {
+    loadProducts();
+  }, [])
 
 
   return (
-    <>
-      <p>Products Page Working</p>
-    </>
+    <section className="p-5 flex-1 space-y-5 bg-gray-100">
+      <div className="flex flex-row justify-between items-center">
+        <div className="">
+          <Title titleName={'Products'} />
+          <Subtitle subtitle={'Manage your product'} />
+        </div>
+
+        <Buttons action={'add'} title={'Create Product'} event={handleOpenModal} />
+
+        {/* <button onClick={() => { setIsModalOpen(true); addProductModalRef.current.showModal() }}>Add</button> */}
+
+        {isModalOpen && <AddProductModal addProductModalRef={addProductModalRef} setIsModalOpen={setIsModalOpen} />}
+      </div>
+
+      <div className="">
+        <div className="w-10/12 sm:w-1/4 border 
+        border-gray-300 flex items-center px-2 py-1.5 gap-2 rounded-lg
+        bg-gray-200">
+          <CiSearch size={22} color="gray" />
+          <input type="text" className="w-full outline-0 placeholder:text-sm" name="" id="" placeholder="Search products..." />
+        </div>
+      </div>
+
+      {/* TABLE FOR REGULAR VIEW */}
+      <div className="hidden sm:block overflow-x-auto bg-white">
+        <table className="sm:w-full table-auto">
+          <thead className="border border-gray-200 w-full">
+            <tr>
+              {theads.normalView.map((thead) => {
+                return (
+                  <th key={thead.id} className={`text-sm sm:text-sm p-2 ${thead.align}`}>
+                    {thead.name}
+                  </th>)
+              })}
+            </tr>
+          </thead>
+          <tbody className="border border-gray-200 ">
+            {!isLoading && products.map((product) =>
+              <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100" >
+                <td className="p-2">
+                  {product.product_name}
+                </td>
+                <td className="text-center">
+                  <button className="border px-2 border-gray-200 font-semibold rounded-lg">
+                    {product.product_sku}
+                  </button>
+                </td>
+                <td className="text-center">
+                  <button className="border px-2 border-gray-200 font-semibold bg-gray-300 rounded-lg ">
+                    {product.product_category}
+                  </button>
+                </td>
+                <td className="p-2">
+                  {product.product_notes}
+                </td>
+                <td className="p-2">
+                </td>
+                <td className="p-2">
+                </td>
+                <td className="p-2 text-right">
+                  <div className="space-x-1.5">
+                    <button className="hover:cursor-pointer">Edit</button>
+                    <button className="hover:cursor-pointer"> Delete</button>
+                  </div>
+
+                </td>
+
+              </tr>
+
+            )}
+
+          </tbody>
+        </table>
+        {isLoading &&
+          <div className="p-2">
+            <Skeleton count={5} height={20} />
+          </div>
+        }
+      </div >
+
+      {/*
+        TABLE FOR MOBILE VIEW
+      */}
+      <div className="block sm:hidden overflow-x-auto w-full">
+        <table className="w-full table-auto">
+          <thead className="border border-gray-200 w-full">
+            <tr>
+              {theads.mobileView.map((thead) => {
+                return (
+                  <th key={thead.id} className={`text-sm sm:text-sm p-1 ${thead.align}`}>
+                    {thead.name}
+                  </th>)
+              })}
+            </tr>
+          </thead>
+          <tbody className="border border-gray-200">
+            {!isLoading && products.map((product) =>
+              <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100" >
+                <td className="p-2">
+                  {product.product_name}
+                </td>
+                <td className="text-center">
+                  <button className="border px-2 border-gray-200 font-semibold rounded-lg">
+                    {product.product_sku}
+                  </button>
+                </td>
+                <td className="p-2">
+                </td>
+                <td className="p-2 text-right">
+                  <div className="space-x-1.5">
+                    <button className="hover:cursor-pointer">Edit</button>
+                    <button className="hover:cursor-pointer"> Delete</button>
+                  </div>
+
+                </td>
+
+              </tr>
+
+            )}
+          </tbody>
+
+        </table>
+        {isLoading &&
+          <div className="p-2">
+            <Skeleton count={5} height={20} />
+          </div>
+        }
+      </div >
+
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss={false}
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Slide}
+      />
+    </section>
   )
 }
 
