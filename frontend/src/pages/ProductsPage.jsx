@@ -16,6 +16,7 @@ function ProductsPage() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const addProductModalRef = useRef(null);
+  const [isBeingDeleted, setIsBeingDeleted] = useState(false);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -33,6 +34,15 @@ function ProductsPage() {
   useEffect(() => {
     loadProducts();
   }, [])
+
+  const deleteProduct = async (product_id) => {
+    const response = await axios.delete(`/api/products/${product_id}`);
+
+    if (parseInt(response.status) === 201) {
+      loadProducts();
+      setIsBeingDeleted(response.data.id);
+    }
+  }
 
 
   return (
@@ -77,7 +87,9 @@ function ProductsPage() {
           </thead>
           <tbody className="border border-gray-200 ">
             {!isLoading && products.map((product) =>
-              <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100" >
+              <tr key={product.id} className={`${Number(isBeingDeleted) === Number(product.id) ? 'bg-gray-300' : 'bg-white'}
+              border-b border-gray-200  text-sm hover:bg-gray-100`
+              } >
                 <td className="p-2">
                   {product.product_name}
                 </td>
@@ -101,7 +113,7 @@ function ProductsPage() {
                 <td className="p-2 text-right">
                   <div className="space-x-1.5">
                     <button className="hover:cursor-pointer">Edit</button>
-                    <button className="hover:cursor-pointer"> Delete</button>
+                    <button className="hover:cursor-pointer" onClick={() => deleteProduct(product.id)}> Delete</button>
                   </div>
 
                 </td>
