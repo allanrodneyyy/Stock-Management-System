@@ -6,7 +6,7 @@ import { Toast } from "../../../utils/toast/toast";
 import { ToastContainer, Slide } from "react-toastify";
 
 
-function AddProductModal({ setIsModalOpen, addProductModalRef }) {
+function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
 
   const toast = new Toast();
   const productNameRef = useRef(null);
@@ -67,12 +67,12 @@ function AddProductModal({ setIsModalOpen, addProductModalRef }) {
   }
 
   async function submitProduct(datas, form) {
-
     const response = await axios.post('/api/products', datas);
     if (response) {
       setButtonLoading(false);
       toast.success('Successfully created a product');
       form.reset();
+      setProducts(prev => ([...prev, response.data]))
     }
 
   }

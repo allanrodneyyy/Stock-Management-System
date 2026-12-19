@@ -45,9 +45,12 @@ function ProductsPage() {
 
         <Buttons action={'add'} title={'Create Product'} event={handleOpenModal} />
 
-        {/* <button onClick={() => { setIsModalOpen(true); addProductModalRef.current.showModal() }}>Add</button> */}
-
-        {isModalOpen && <AddProductModal addProductModalRef={addProductModalRef} setIsModalOpen={setIsModalOpen} />}
+        {isModalOpen &&
+          <AddProductModal
+            addProductModalRef={addProductModalRef}
+            setIsModalOpen={setIsModalOpen}
+            setProducts={setProducts}
+          />}
       </div>
 
       <div className="">
@@ -107,13 +110,16 @@ function ProductsPage() {
 
             )}
 
+            {isLoading &&
+              <tr className="">
+                <td colSpan={7} className="p-2">
+                  <Skeleton count={5} height={25} />
+                </td>
+              </tr>
+            }
+
           </tbody>
         </table>
-        {isLoading &&
-          <div className="p-2">
-            <Skeleton count={5} height={20} />
-          </div>
-        }
       </div >
 
       {/*
@@ -155,14 +161,18 @@ function ProductsPage() {
               </tr>
 
             )}
+
+            {isLoading &&
+              <tr className="">
+                <td colSpan={4} className="p-2">
+                  <Skeleton count={5} height={25} />
+                </td>
+              </tr>
+            }
           </tbody>
 
         </table>
-        {isLoading &&
-          <div className="p-2">
-            <Skeleton count={5} height={20} />
-          </div>
-        }
+
       </div >
 
 
@@ -179,7 +189,7 @@ function ProductsPage() {
         theme="light"
         transition={Slide}
       />
-    </section>
+    </section >
   )
 }
 
