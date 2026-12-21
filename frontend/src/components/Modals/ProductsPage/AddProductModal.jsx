@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import axios from 'axios';
 import AddProductForm from "./Form/AddProductForm";
-import { useFormStatus } from "react-dom";
-import { Toast } from "../../../utils/toast/toast";
-import { ToastContainer, Slide } from "react-toastify";
+import { useContext } from "react";
+import { ToastContext } from "../../../context/ToastContext";
 
 
 function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
 
-  const toast = new Toast();
+  const { toast } = useContext(ToastContext);
+
   const productNameRef = useRef(null);
   const skuNameRef = useRef(null);
 

@@ -9,6 +9,7 @@ import { Slide, ToastContainer } from "react-toastify";
 import axios from "axios";
 import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'
+import DeleteProductModal from "../components/Modals/ProductsPage/DeleteProductModal.jsx";
 
 function ProductsPage() {
 
@@ -17,6 +18,9 @@ function ProductsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const addProductModalRef = useRef(null);
   const [isBeingDeleted, setIsBeingDeleted] = useState(false);
+  const deleteProductFormRef = useRef(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const productIdRef = useRef(null);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -35,13 +39,9 @@ function ProductsPage() {
     loadProducts();
   }, [])
 
-  const deleteProduct = async (product_id) => {
-    const response = await axios.delete(`/api/products/${product_id}`);
-
-    if (parseInt(response.status) === 201) {
-      loadProducts();
-      setIsBeingDeleted(response.data.id);
-    }
+  const deleteProduct = (id) => {
+    setIsDeleteModalOpen(true);
+    productIdRef.current = id;
   }
 
 
@@ -73,13 +73,13 @@ function ProductsPage() {
       </div>
 
       {/* TABLE FOR REGULAR VIEW */}
-      <div className="hidden sm:block overflow-x-auto bg-white">
+      <div className="sm:block overflow-x-auto bg-white">
         <table className="sm:w-full table-auto">
           <thead className="border border-gray-200 w-full">
             <tr>
               {theads.normalView.map((thead) => {
                 return (
-                  <th key={thead.id} className={`text-sm sm:text-sm p-2 ${thead.align}`}>
+                  <th key={thead.id} className={`text-sm sm:text-sm p-2 ${thead.align}  `}>
                     {thead.name}
                   </th>)
               })}
@@ -98,7 +98,7 @@ function ProductsPage() {
                     {product.product_sku}
                   </button>
                 </td>
-                <td className="text-center">
+                <td className="text-center ">
                   <button className="border px-2 border-gray-200 font-semibold bg-gray-300 rounded-lg ">
                     {product.product_category}
                   </button>
@@ -132,12 +132,23 @@ function ProductsPage() {
 
           </tbody>
         </table>
+
+
       </div >
+
+      {isDeleteModalOpen &&
+        <DeleteProductModal
+          deleteProductFormRef={deleteProductFormRef}
+          setIsDeleteModalOpen={setIsDeleteModalOpen}
+          productIdRef={productIdRef}
+
+          loadProducts={loadProducts}
+        />}
 
       {/*
         TABLE FOR MOBILE VIEW
       */}
-      <div className="block sm:hidden overflow-x-auto w-full">
+      {/* <div className="block sm:hidden overflow-x-auto w-full">
         <table className="w-full table-auto">
           <thead className="border border-gray-200 w-full">
             <tr>
@@ -185,7 +196,9 @@ function ProductsPage() {
 
         </table>
 
-      </div >
+      </div > */}
+
+
 
 
       <ToastContainer

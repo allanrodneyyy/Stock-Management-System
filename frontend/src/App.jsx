@@ -4,19 +4,25 @@ import Header from './components/Header.jsx'
 import { Route, Routes } from 'react-router'
 import Aside from './components/Aside.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
+import { Toast } from './utils/toast/toast.jsx'
+import { ToastContext } from './context/ToastContext.jsx'
 
 function App() {
   const [showHamburgerIcon, setShowHamburgerIcon] = useState(false);
+  const toast = new Toast();
+
 
   return (
     <>
-      <Header setShowHamburgerIcon={setShowHamburgerIcon} />
-      <div className='flex min-h-screen sm:static relative'>
-        <Aside showHamburgerIcon={showHamburgerIcon} />
-        <Routes>
-          <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
-        </Routes>
-      </div>
+      <ToastContext value={{ toast }}>
+        <Header setShowHamburgerIcon={setShowHamburgerIcon} />
+        <div className='flex min-h-screen sm:static relative'>
+          <Aside showHamburgerIcon={showHamburgerIcon} />
+          <Routes>
+            <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
+          </Routes>
+        </div>
+      </ToastContext>
 
 
     </>
