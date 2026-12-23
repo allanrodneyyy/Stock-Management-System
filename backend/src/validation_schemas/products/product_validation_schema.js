@@ -1,3 +1,5 @@
+import { escape } from "node:querystring";
+
 const postProduct = {
   product_name: {
     isString: true,
@@ -29,6 +31,16 @@ const postProduct = {
   }
 }
 
+const searchProduct = {
+  id: {
+    optional: true,
+    isInt: true,
+    trim: true,
+    escape: true,
+    errorMessage: 'Unable to search product'
+  }
+}
+
 const deleteProduct = {
   id: {
     isInt: true,
@@ -40,4 +52,4 @@ const deleteProduct = {
 }
 
 
-export default { postProduct, deleteProduct };
+export default { postProduct, searchProduct, deleteProduct };

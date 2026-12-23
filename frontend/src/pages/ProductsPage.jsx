@@ -10,24 +10,28 @@ import axios from "axios";
 import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'
 import DeleteProductModal from "../components/Modals/ProductsPage/DeleteProductModal.jsx";
+import EditProductModal from "../components/Modals/ProductsPage/EditProductModal.jsx";
 
 function ProductsPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const addProductModalRef = useRef(null);
-  const [isBeingDeleted, setIsBeingDeleted] = useState(false);
-  const deleteProductFormRef = useRef(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [products, setProducts] = useState([]);
+  const [isBeingDeleted, setIsBeingDeleted] = useState(false);
+  const addProductModalRef = useRef(null);
+  const deleteProductFormRef = useRef(null);
+  const editProductModalRef = useRef(null);
   const productIdRef = useRef(null);
+  const productRef = useRef({});
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
   }
 
   const loadProducts = async () => {
-    const response = await axios.get('/api/products');
+    const response = await axios.get('/api/products/');
 
     if (parseInt(response.status) === 200) {
       setIsLoading(false);
@@ -42,6 +46,16 @@ function ProductsPage() {
   const deleteProduct = (id) => {
     setIsDeleteModalOpen(true);
     productIdRef.current = id;
+  }
+
+  const searchProduct = async (id) => {
+    const response = await axios.get(`/api/products/${id}`);
+
+    if (parseInt(response.status) === 200) {
+      productRef.current = response.data;
+      setIsEditModalOpen(true);
+    }
+
   }
 
 
@@ -112,7 +126,7 @@ function ProductsPage() {
                 </td>
                 <td className="p-2 text-right">
                   <div className="space-x-1.5">
-                    <button className="hover:cursor-pointer">Edit</button>
+                    <button className="hover:cursor-pointer" onClick={() => searchProduct(product.id)}>Edit</button>
                     <button className="hover:cursor-pointer" onClick={() => deleteProduct(product.id)}> Delete</button>
                   </div>
 
@@ -143,6 +157,13 @@ function ProductsPage() {
           productIdRef={productIdRef}
 
           loadProducts={loadProducts}
+        />}
+
+      {isEditModalOpen &&
+        <EditProductModal
+          editProductModalRef={editProductModalRef}
+          isEditModalOpen={isEditModalOpen}
+          productRef={productRef}
         />}
 
       {/*
