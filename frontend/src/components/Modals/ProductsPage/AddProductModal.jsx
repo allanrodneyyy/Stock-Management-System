@@ -3,6 +3,8 @@ import axios from 'axios';
 import AddProductForm from "./Form/AddProductForm";
 import { useContext } from "react";
 import { ToastContext } from "../../../context/ToastContext";
+import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
+import validateProductData from "../ProductFormValidator";
 
 
 function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
@@ -28,50 +30,33 @@ function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
     const formData = new FormData(e.target);
     const newProductData = Object.fromEntries(formData);
 
-    const validatedDataResult = validateProductData(newProductData);
+    const { datas } = validateProductData(newProductData, productNameRef, skuNameRef, setProductNameError, setSkuError);
 
-    if (validatedDataResult) {
+    if (datas) {
+      setProductNameError(false);
+      setSkuError(false);
       setButtonLoading(true);
-      submitProduct(validatedDataResult, e.target);
+      submitProduct(datas, e.target);
     }
 
   }
 
-  const validateProductData = (datas) => {
-    const trimmedProductName = datas.product_name.trim();
-    const trimmedSku = datas.product_sku.trim();
-
-    if (!trimmedProductName || trimmedProductName === '') {
-      productNameRef.current.focus();
-      setProductNameError(true);
-      return false;
-    }
-    if (!trimmedSku || trimmedSku === '') {
-      skuNameRef.current.focus();
-      setSkuError(true);
-      return false
-    }
-
-    setProductNameError(false);
-    setSkuError(false);
-
-    // Use spread operator to get all the unchanged values and trim product_name and sku
-    datas = {
-      ...datas,
-      product_name: trimmedProductName,
-      product_sku: trimmedSku
-    }
-
-    return datas
-
-  }
 
   async function submitProduct(datas, form) {
-    const response = await axios.post('/api/products', datas);
+
+    const response = await axios.post('/api/products', datas)
+      .catch(({ status }) => {
+        if (status === 502) {
+          toast.error(BAD_GATEWAY);
+          setButtonLoading(false);
+        }
+      });
+
     if (response) {
       setButtonLoading(false);
       toast.success('Successfully created a product');
       form.reset();
+      setIsModalOpen(false);
       setProducts(prev => ([...prev, response.data]))
     }
 

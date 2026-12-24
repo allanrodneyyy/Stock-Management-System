@@ -5,12 +5,13 @@ import Title from "../components/Title/Title";
 import { CiSearch } from "react-icons/ci";
 import AddProductModal from "../components/Modals/ProductsPage/AddProductModal.jsx";
 import theads from "../utils/ProductsPage/theads";
-import { Slide, ToastContainer } from "react-toastify";
+import { Slide, toast, ToastContainer } from "react-toastify";
 import axios from "axios";
 import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'
 import DeleteProductModal from "../components/Modals/ProductsPage/DeleteProductModal.jsx";
 import EditProductModal from "../components/Modals/ProductsPage/EditProductModal.jsx";
+import BAD_GATEWAY from "../utils/toast/ErrorMessages.jsx";
 
 function ProductsPage() {
 
@@ -31,9 +32,13 @@ function ProductsPage() {
   }
 
   const loadProducts = async () => {
-    const response = await axios.get('/api/products/');
+    const response = await axios.get('/api/products/')
+      .catch(({ status }) => {
+        if (status === 502)
+          toast.error(BAD_GATEWAY);
+      });
 
-    if (parseInt(response.status) === 200) {
+    if (response) {
       setIsLoading(false);
       setProducts(response.data);
     }
@@ -48,10 +53,14 @@ function ProductsPage() {
     productIdRef.current = id;
   }
 
-  const searchProduct = async (id) => {
-    const response = await axios.get(`/api/products/${id}`);
+  const editProduct = async (id) => {
+    const response = await axios.get(`/api/products/${id}`)
+      .catch(({ status }) => {
+        if (status === 502)
+          toast.error(BAD_GATEWAY);
+      });
 
-    if (parseInt(response.status) === 200) {
+    if (response) {
       productRef.current = response.data;
       setIsEditModalOpen(true);
     }
@@ -88,8 +97,8 @@ function ProductsPage() {
 
       {/* TABLE FOR REGULAR VIEW */}
       <div className="sm:block overflow-x-auto bg-white">
-        <table className="sm:w-full table-auto">
-          <thead className="border border-gray-200 w-full">
+        <table className="sm:w-full table-auto h-full ">
+          <thead className="border border-gray-200 w-full ">
             <tr>
               {theads.normalView.map((thead) => {
                 return (
@@ -104,7 +113,7 @@ function ProductsPage() {
               <tr key={product.id} className={`${Number(isBeingDeleted) === Number(product.id) ? 'bg-gray-300' : 'bg-white'}
               border-b border-gray-200  text-sm hover:bg-gray-100`
               } >
-                <td className="p-2">
+                <td className="p-3">
                   {product.product_name}
                 </td>
                 <td className="text-center">
@@ -113,7 +122,7 @@ function ProductsPage() {
                   </button>
                 </td>
                 <td className="text-center ">
-                  <button className="border px-2 border-gray-200 font-semibold bg-gray-300 rounded-lg ">
+                  <button className="border px-2 text-xs border-gray-200 font-semibold bg-gray-200 rounded-lg ">
                     {product.product_category}
                   </button>
                 </td>
@@ -126,7 +135,7 @@ function ProductsPage() {
                 </td>
                 <td className="p-2 text-right">
                   <div className="space-x-1.5">
-                    <button className="hover:cursor-pointer" onClick={() => searchProduct(product.id)}>Edit</button>
+                    <button className="hover:cursor-pointer" onClick={() => editProduct(product.id)}>Edit</button>
                     <button className="hover:cursor-pointer" onClick={() => deleteProduct(product.id)}> Delete</button>
                   </div>
 
@@ -150,21 +159,26 @@ function ProductsPage() {
 
       </div >
 
-      {isDeleteModalOpen &&
+      {
+        isDeleteModalOpen &&
         <DeleteProductModal
           deleteProductFormRef={deleteProductFormRef}
           setIsDeleteModalOpen={setIsDeleteModalOpen}
           productIdRef={productIdRef}
-
           loadProducts={loadProducts}
-        />}
+        />
+      }
 
-      {isEditModalOpen &&
+      {
+        isEditModalOpen &&
         <EditProductModal
           editProductModalRef={editProductModalRef}
           isEditModalOpen={isEditModalOpen}
           productRef={productRef}
-        />}
+        />
+      }
+
+
 
       {/*
         TABLE FOR MOBILE VIEW
@@ -234,6 +248,7 @@ function ProductsPage() {
         pauseOnHover
         theme="light"
         transition={Slide}
+        className={'z-50'}
       />
     </section >
   )
