@@ -38,6 +38,7 @@ function ProductsPage() {
           toast.error(BAD_GATEWAY);
       });
 
+
     if (response) {
       setIsLoading(false);
       setProducts(response.data);

@@ -27,7 +27,6 @@ function EditProductModal({ editProductModalRef, productRef }) {
     const { datas } = validateProductData(updatedProductData, productNameRef, skuNameRef, setProductNameError, setSkuError);
 
     if (datas) {
-      datas.id = productRef.current.id;
       setProductNameError(false);
       setSkuError(false);
       submitProduct(datas, e.target);
