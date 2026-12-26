@@ -1,6 +1,7 @@
 import { validationResult } from 'express-validator';
 import { db } from '../prisma/db.ts'
 import { matchedData } from 'express-validator';
+import { IdentifierRef } from '@prisma/orm-family-sql/relational-core/ast';
 
 const productCheckInput = (req, res, next) => {
   const schemaResult = validationResult(req);
@@ -18,9 +19,12 @@ const checkProductIfExist = async (req, res, next) => {
   const productExist = await db.orm.public.Product
     .first((product) => product.product_name.ilike(`${product_name}`));
 
-  if (productExist)
-    return res.status(400).json({ msg: "Product already exist" });
+  //For adding
+  if (productExist && !product_id) return res.status(400).json({ msg: "Product already exist" });
 
+  //For editing
+  if (productExist && product_id && product_id !== productExist.id)
+    return res.status(400).json({ msg: "Product already exist" });
 
   next();
 }
