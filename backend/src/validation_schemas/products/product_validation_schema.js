@@ -11,7 +11,9 @@ const postProduct = {
     notEmpty: true,
     trim: true,
     escape: true,
-    matches: (/^[a-zA-Z0-9-]+$/),
+    matches: {
+      options: [/^[a-zA-Z0-9-]+$/]
+    },
     errorMessage: 'Enter a valid SKU'
   },
   product_category: {
@@ -62,9 +64,7 @@ const patchProduct = {
     trim: true,
     escape: true,
     matches: {
-      options: {
-        pattern: (/^[a-zA-Z0-9-]+$/)
-      }
+      options: [/^[a-zA-Z0-9-]+$/]
     },
     errorMessage: 'Enter a valid SKU'
   },
