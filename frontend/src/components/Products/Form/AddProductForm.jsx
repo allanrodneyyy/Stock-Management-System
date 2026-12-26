@@ -1,6 +1,6 @@
 import { useFormStatus } from "react-dom";
-import Labels from "../../../Labels/Labels";
-import Buttons from "../../../Buttons/Buttons";
+import Labels from "../../Labels/Labels";
+import Buttons from "../../Buttons/Buttons";
 import { MdAdd } from "react-icons/md";
 
 

@@ -6,6 +6,7 @@ import Aside from './components/Aside.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
 import { Toast } from './utils/toast/toast.jsx'
 import { ToastContext } from './context/ToastContext.jsx'
+import StockManagementPage from './pages/StockManagementPage.jsx'
 
 function App() {
   const [showHamburgerIcon, setShowHamburgerIcon] = useState(false);
@@ -19,7 +20,8 @@ function App() {
         <div className='flex min-h-screen sm:static relative'>
           <Aside showHamburgerIcon={showHamburgerIcon} />
           <Routes>
-            <Route path="products" element={<ProductsPage setShowHamburgerIcon={setShowHamburgerIcon} />} />
+            <Route path="products" element={<ProductsPage />} />
+            <Route path="stock_management" element={<StockManagementPage />} />
           </Routes>
         </div>
       </ToastContext>

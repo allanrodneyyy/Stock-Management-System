@@ -6,7 +6,7 @@ function Buttons({ action, title, event, inForm }) {
   // const status = useFormStatus();
 
   let icon = '';
-  let baseStyle = 'flex items-center px-3 py-2 text-sm gap-4 rounded-lg hover:cursor-pointer'
+  let baseStyle = 'flex items-center px-3 py-2 sm:text-sm text-xs gap-4 rounded-lg hover:cursor-pointer'
 
   if (action == 'add') {
     icon = <MdAdd />

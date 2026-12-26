@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import axios from 'axios';
 import AddProductForm from "./Form/AddProductForm";
 import { useContext } from "react";
-import { ToastContext } from "../../../context/ToastContext";
-import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
-import validateProductData from "../ProductFormValidator";
-import CheckErrorStatus from "../../../utils/CheckErrorStatus";
+import { ToastContext } from "../../context/ToastContext";
+import validateProductData from "../../utils/ProductFormValidator";
+import CheckErrorStatus from "../../utils/CheckErrorStatus";
 
 
 function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {

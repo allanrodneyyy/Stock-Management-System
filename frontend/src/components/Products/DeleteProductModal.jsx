@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import DeleteProductForm from "./Form/DeleteProductForm";
 import axios from "axios";
 import { useContext } from "react";
-import { ToastContext } from "../../../context/ToastContext";
-import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
-import CheckErrorStatus from "../../../utils/CheckErrorStatus";
+import { ToastContext } from "../../context/ToastContext";
+import BAD_GATEWAY from "../../utils/toast/ErrorMessages";
+import CheckErrorStatus from "../../utils/CheckErrorStatus";
 
 function DeleteProductModal({ deleteProductFormRef, setIsDeleteModalOpen, productIdRef, loadProducts, setIsBeingDeleted }) {
 

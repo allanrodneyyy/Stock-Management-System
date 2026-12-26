@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import axios from 'axios';
 import { useContext } from "react";
-import { ToastContext } from "../../../context/ToastContext";
+import { ToastContext } from "../../context/ToastContext";
 import EditProductForm from "./Form/EditProductForm";
-import validateProductData from "../ProductFormValidator";
-import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
-import CheckErrorStatus from "../../../utils/CheckErrorStatus";
+import validateProductData from "../../utils/ProductFormValidator.jsx";
+import BAD_GATEWAY from "../../utils/toast/ErrorMessages";
+import CheckErrorStatus from "../../utils/CheckErrorStatus";
 
 function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen, loadProducts }) {
   const { toast } = useContext(ToastContext);

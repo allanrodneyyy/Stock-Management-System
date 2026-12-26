@@ -3,14 +3,14 @@ import Buttons from "../components/Buttons/Buttons";
 import Subtitle from "../components/Subtitle/Subtitle";
 import Title from "../components/Title/Title";
 import { CiSearch } from "react-icons/ci";
-import AddProductModal from "../components/Modals/ProductsPage/AddProductModal.jsx";
-import theads from "../utils/ProductsPage/theads";
+import AddProductModal from "../components/Products/AddProductModal.jsx";
+import theads from '../utils/Pages/ProductsPage/ProductTHeads.jsx'
 import { Slide, toast, ToastContainer } from "react-toastify";
 import axios from "axios";
 import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'
-import DeleteProductModal from "../components/Modals/ProductsPage/DeleteProductModal.jsx";
-import EditProductModal from "../components/Modals/ProductsPage/EditProductModal.jsx";
+import DeleteProductModal from "../components/Products/DeleteProductModal.jsx";
+import EditProductModal from "../components/Products/EditProductModal.jsx";
 import CheckErrorStatus from "../utils/CheckErrorStatus.js";
 import { ClipLoader } from "react-spinners";
 
@@ -74,7 +74,7 @@ function ProductsPage() {
 
 
   return (
-    <section className="p-5 flex-1 space-y-5 bg-gray-100">
+    <section className="p-5 flex-1 space-y-5 bg-gray-50">
       <div className="flex flex-row justify-between items-center">
         <div className="">
           <Title titleName={'Products'} />
@@ -94,7 +94,7 @@ function ProductsPage() {
       <div className="">
         <div className="w-10/12 sm:w-1/4 border 
         border-gray-300 flex items-center px-2 py-1.5 gap-2 rounded-lg
-        bg-gray-200">
+        bg-gray-100">
           <CiSearch size={22} color="gray" />
           <input type="text" className="w-full outline-0 placeholder:text-sm" name="" id="" placeholder="Search products..." />
         </div>
@@ -107,7 +107,7 @@ function ProductsPage() {
             <tr>
               {theads.normalView.map((thead) => {
                 return (
-                  <th key={thead.id} className={`text-sm sm:text-sm p-3.5 ${thead.align}  `}>
+                  <th key={thead.id} className={`text-sm sm:text-sm p-3.5 font-semibold ${thead.align}  `}>
                     {thead.name}
                   </th>)
               })}

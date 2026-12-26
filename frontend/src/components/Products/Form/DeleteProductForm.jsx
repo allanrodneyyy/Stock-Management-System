@@ -1,5 +1,5 @@
 import { useFormStatus } from "react-dom";
-import Buttons from "../../../Buttons/Buttons";
+import Buttons from "../../Buttons/Buttons";
 import { FaTrash } from "react-icons/fa";
 
 
