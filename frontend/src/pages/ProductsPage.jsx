@@ -176,6 +176,7 @@ function ProductsPage() {
           editProductModalRef={editProductModalRef}
           setIsEditModalOpen={setIsEditModalOpen}
           productRef={productRef}
+          loadProducts={loadProducts}
         />
       }
 

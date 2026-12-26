@@ -15,7 +15,9 @@ const checkProductIfExist = async (req, res, next) => {
   const product_id = req.params.id;
   const { product_name } = matchedData(req);
 
-  const productExist = await db.orm.public.Product.first({ product_name })
+  const productExist = await db.orm.public.Product
+    .first((product) => product.product_name.ilike(`${product_name}`));
+
   if (productExist)
     return res.status(400).json({ msg: "Product already exist" });
 

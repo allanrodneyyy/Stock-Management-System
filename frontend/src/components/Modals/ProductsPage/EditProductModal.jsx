@@ -7,13 +7,14 @@ import validateProductData from "../ProductFormValidator";
 import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
 import CheckErrorStatus from "../../../utils/CheckErrorStatus";
 
-function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen }) {
+function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen, loadProducts }) {
   const { toast } = useContext(ToastContext);
   const productNameRef = useRef(null);
   const skuNameRef = useRef(null);
 
   const [productNameError, setProductNameError] = useState(false);
   const [skuError, setSkuError] = useState(false);
+  const [buttonLoading, setButtonLoading] = useState(false);
 
   useEffect(() => {
     editProductModalRef.current.showModal();
@@ -30,6 +31,7 @@ function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen 
     if (datas) {
       setProductNameError(false);
       setSkuError(false);
+      setButtonLoading(true);
       submitProduct(datas, e.target);
     }
   }
@@ -41,16 +43,12 @@ function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen 
         setButtonLoading(false);
       });
 
-    console.log(response);
-
-
-    // if (response) {
-    //   toast.success('Successfully updated the product');
-    //   form.reset();
-    //   setIsModalOpen(false);
-    //   console.log(response);
-    // }
-
+    if (response) {
+      toast.success('Successfully updated the product');
+      form.reset();
+      setIsEditModalOpen(false);
+      loadProducts();
+    }
   }
 
 
@@ -65,6 +63,7 @@ function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen 
           skuNameRef={skuNameRef}
           skuError={skuError}
           setIsEditModalOpen={setIsEditModalOpen}
+          buttonLoading={buttonLoading}
         />
       </form >
     </dialog >

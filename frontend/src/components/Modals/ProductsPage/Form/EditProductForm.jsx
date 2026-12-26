@@ -5,7 +5,7 @@ import { MdAdd } from "react-icons/md";
 import { useEffect, useState } from "react";
 
 
-function EditProductForm({ productRef, productNameRef, productNameError, skuNameRef, skuError, setIsEditModalOpen }) {
+function EditProductForm({ productRef, productNameRef, productNameError, skuNameRef, skuError, setIsEditModalOpen, buttonLoading }) {
 
   const {
     product_name,
@@ -22,8 +22,9 @@ function EditProductForm({ productRef, productNameRef, productNameError, skuName
   const SubmitButton = () => {
     return (
       <>
-        <button className="flex items-center px-3 py-2 text-sm gap-4 rounded-lg hover:cursor-pointer text-white bg-black font-semibold" type="submit" >
-          <p>Edit Product</p>
+        <button className="flex items-center px-3 py-2 text-sm gap-4 rounded-lg hover:cursor-pointer text-white bg-black font-semibold" type="submit" disabled={buttonLoading}>
+          <MdAdd />
+          <p>{buttonLoading ? 'Submitting' : 'Edit Product'}</p>
         </button>
       </>
     )
