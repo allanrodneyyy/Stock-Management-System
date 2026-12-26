@@ -4,30 +4,31 @@ import axios from "axios";
 import { useContext } from "react";
 import { ToastContext } from "../../../context/ToastContext";
 import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
+import CheckErrorStatus from "../../../utils/CheckErrorStatus";
 
-function DeleteProductModal({ deleteProductFormRef, setIsDeleteModalOpen, productIdRef, loadProducts }) {
+function DeleteProductModal({ deleteProductFormRef, setIsDeleteModalOpen, productIdRef, loadProducts, setIsBeingDeleted }) {
 
   const { toast } = useContext(ToastContext);
 
   const handleCloseModal = (e) => {
     e.preventDefault();
     setIsDeleteModalOpen(false);
-    productIdRef.current = null;
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setIsBeingDeleted(true);
     handleCloseModal(e);
     const response = await axios.delete(`/api/products/${productIdRef.current}`)
       .catch(({ status }) => {
-        if (status === 502)
-          toast.error(BAD_GATEWAY);
+        CheckErrorStatus(status);
       });
     if (response) {
       loadProducts();
       toast.info('Product deleted successfully');
       productIdRef.current = null;
+      setIsBeingDeleted(false);
     }
   }
 

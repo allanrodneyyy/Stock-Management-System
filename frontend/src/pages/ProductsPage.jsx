@@ -101,25 +101,22 @@ function ProductsPage() {
       </div>
 
       {/* TABLE FOR REGULAR VIEW */}
-      <div className="sm:block overflow-x-auto bg-white">
-        <table className="sm:w-full table-auto h-full ">
-          <thead className="border border-gray-200 w-full ">
+      <div className="sm:block overflow-x-auto bg-white h-3/4 border border-gray-200">
+        <table className="sm:w-full table-auto">
+          <thead className="border-b border-gray-200 w-full ">
             <tr>
               {theads.normalView.map((thead) => {
                 return (
-                  <th key={thead.id} className={`text-sm sm:text-sm p-2 ${thead.align}  `}>
+                  <th key={thead.id} className={`text-sm sm:text-sm p-3.5 ${thead.align}  `}>
                     {thead.name}
                   </th>)
               })}
             </tr>
-
-
           </thead>
-          <tbody className="border border-gray-200 ">
 
+          <tbody className=" ">
             {!isLoading && products.map((product) =>
-              <tr key={product.id} className={`${Number(productIdRef.current) === Number(product.id) ? 'bg-gray-300' : 'bg-white'}
-              border-b border-gray-200  text-sm hover:bg-gray-100`}>
+              <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100">
                 <td className="p-3">
                   {product.product_name}
                 </td>
@@ -152,7 +149,17 @@ function ProductsPage() {
                       onClick={() => editProduct(product.id)} disabled={isBeingEdited}>
                       <p>Edit</p>
                     </button>
-                    <button className="hover:cursor-pointer" onClick={() => deleteProduct(product.id)}> Delete</button>
+                    {isBeingDeleted && productIdRef.current === product.id ?
+                      <ClipLoader
+                        color="#03110e"
+                        size={14}
+                        speedMultiplier={0.95}
+                      /> : null}
+                    <button className={`hover:cursor-pointer`}
+                      onClick={() => deleteProduct(product.id)} disabled={isBeingDeleted}>
+                      <p>Delete</p>
+                    </button>
+
                   </div>
                 </td>
               </tr>
@@ -169,8 +176,6 @@ function ProductsPage() {
 
           </tbody>
         </table>
-
-
       </div >
 
       {
@@ -180,6 +185,7 @@ function ProductsPage() {
           setIsDeleteModalOpen={setIsDeleteModalOpen}
           productIdRef={productIdRef}
           loadProducts={loadProducts}
+          setIsBeingDeleted={setIsBeingDeleted}
         />
       }
 
