@@ -11,7 +11,8 @@ import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'
 import DeleteProductModal from "../components/Modals/ProductsPage/DeleteProductModal.jsx";
 import EditProductModal from "../components/Modals/ProductsPage/EditProductModal.jsx";
-import BAD_GATEWAY from "../utils/toast/ErrorMessages.jsx";
+import CheckErrorStatus from "../utils/CheckErrorStatus.js";
+import { ClipLoader } from "react-spinners";
 
 function ProductsPage() {
 
@@ -19,6 +20,7 @@ function ProductsPage() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isBeingEdited, setIsBeingEdited] = useState(false);
   const [products, setProducts] = useState([]);
   const [isBeingDeleted, setIsBeingDeleted] = useState(false);
   const addProductModalRef = useRef(null);
@@ -34,8 +36,7 @@ function ProductsPage() {
   const loadProducts = async () => {
     const response = await axios.get('/api/products/')
       .catch(({ status }) => {
-        if (status === 502)
-          toast.error(BAD_GATEWAY);
+        CheckErrorStatus(status, toast);
       });
 
 
@@ -55,15 +56,18 @@ function ProductsPage() {
   }
 
   const editProduct = async (id) => {
+    setIsBeingEdited(true);
+    productIdRef.current = id;
     const response = await axios.get(`/api/products/${id}`)
       .catch(({ status }) => {
-        if (status === 502)
-          toast.error(BAD_GATEWAY);
+        CheckErrorStatus(status, toast);
       });
 
     if (response) {
       productRef.current = response.data;
       setIsEditModalOpen(true);
+      setIsBeingEdited(false);
+      productIdRef.current = null;
     }
 
   }
@@ -108,12 +112,14 @@ function ProductsPage() {
                   </th>)
               })}
             </tr>
+
+
           </thead>
           <tbody className="border border-gray-200 ">
+
             {!isLoading && products.map((product) =>
-              <tr key={product.id} className={`${Number(isBeingDeleted) === Number(product.id) ? 'bg-gray-300' : 'bg-white'}
-              border-b border-gray-200  text-sm hover:bg-gray-100`
-              } >
+              <tr key={product.id} className={`${Number(productIdRef.current) === Number(product.id) ? 'bg-gray-300' : 'bg-white'}
+              border-b border-gray-200  text-sm hover:bg-gray-100`}>
                 <td className="p-3">
                   {product.product_name}
                 </td>
@@ -135,13 +141,20 @@ function ProductsPage() {
                 <td className="p-2">
                 </td>
                 <td className="p-2 text-right">
-                  <div className="space-x-1.5">
-                    <button className="hover:cursor-pointer" onClick={() => editProduct(product.id)}>Edit</button>
+                  <div className="space-x-1.5 ">
+                    {isBeingEdited && productIdRef.current === product.id ?
+                      <ClipLoader
+                        color="#03110e"
+                        size={14}
+                        speedMultiplier={0.95}
+                      /> : null}
+                    <button className={`hover:cursor-pointer`}
+                      onClick={() => editProduct(product.id)} disabled={isBeingEdited}>
+                      <p>Edit</p>
+                    </button>
                     <button className="hover:cursor-pointer" onClick={() => deleteProduct(product.id)}> Delete</button>
                   </div>
-
                 </td>
-
               </tr>
 
             )}
@@ -179,6 +192,8 @@ function ProductsPage() {
           loadProducts={loadProducts}
         />
       }
+
+
 
 
 

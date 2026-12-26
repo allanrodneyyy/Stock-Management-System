@@ -12,6 +12,7 @@ function DeleteProductModal({ deleteProductFormRef, setIsDeleteModalOpen, produc
   const handleCloseModal = (e) => {
     e.preventDefault();
     setIsDeleteModalOpen(false);
+    productIdRef.current = null;
   }
 
   const handleSubmit = async (e) => {
@@ -26,6 +27,7 @@ function DeleteProductModal({ deleteProductFormRef, setIsDeleteModalOpen, produc
     if (response) {
       loadProducts();
       toast.info('Product deleted successfully');
+      productIdRef.current = null;
     }
   }
 
