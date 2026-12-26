@@ -174,7 +174,7 @@ function ProductsPage() {
         isEditModalOpen &&
         <EditProductModal
           editProductModalRef={editProductModalRef}
-          isEditModalOpen={isEditModalOpen}
+          setIsEditModalOpen={setIsEditModalOpen}
           productRef={productRef}
         />
       }

@@ -35,7 +35,7 @@ function DeleteProductModal({ deleteProductFormRef, setIsDeleteModalOpen, produc
 
 
   return (
-    <dialog ref={deleteProductFormRef} className="m-auto w-[90%] sm:max-w-4/6 md:max-w-3/5 lg:max-w-lg backdrop:backdrop-contrast-50 p-5 rounded-xl">
+    <dialog ref={deleteProductFormRef} closedby="none" className="m-auto w-[90%] sm:max-w-4/6 md:max-w-3/5 lg:max-w-lg backdrop:backdrop-contrast-50 p-5 rounded-xl">
       <form className="text-sm sm:text-base" onSubmit={handleSubmit} >
         <DeleteProductForm
           handleCloseModal={handleCloseModal}

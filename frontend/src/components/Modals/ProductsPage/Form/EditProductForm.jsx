@@ -5,7 +5,7 @@ import { MdAdd } from "react-icons/md";
 import { useEffect, useState } from "react";
 
 
-function EditProductForm({ productRef, productNameRef, productNameError, skuNameRef, skuError }) {
+function EditProductForm({ productRef, productNameRef, productNameError, skuNameRef, skuError, setIsEditModalOpen }) {
 
   const {
     product_name,
@@ -16,7 +16,7 @@ function EditProductForm({ productRef, productNameRef, productNameError, skuName
 
   const handleCloseModal = (e) => {
     e.preventDefault();
-    setIsModalOpen(false);
+    setIsEditModalOpen(false);
   }
 
   const SubmitButton = () => {
@@ -36,7 +36,7 @@ function EditProductForm({ productRef, productNameRef, productNameError, skuName
       <header className="mb-5">
         <section className="flex justify-between">
           <p className="font-bold">Edit Product</p>
-          {/* <button className="hover:cursor-pointer" onClick={handleCloseModal}>X</button> */}
+          <button className="hover:cursor-pointer" onClick={handleCloseModal}>X</button>
         </section>
         {/* <section>
             <p className="text-gray-500">Create a new client profile</p>
@@ -92,7 +92,7 @@ function EditProductForm({ productRef, productNameRef, productNameError, skuName
       </section >
 
       <footer className="flex justify-end gap-2">
-        {/* <Buttons title={"Cancel"} action={'cancel'} event={handleCloseModal} /> */}
+        <Buttons title={"Cancel"} action={'cancel'} event={handleCloseModal} />
         <SubmitButton />
         {/* <Buttons title={pending ? "Creating product" : "Add Product"} action={'add'} inForm={true} /> */}
       </footer>

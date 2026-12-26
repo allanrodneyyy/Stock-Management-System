@@ -7,7 +7,7 @@ import EditProductForm from "./Form/EditProductForm";
 import validateProductData from "../ProductFormValidator";
 import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
 
-function EditProductModal({ editProductModalRef, productRef }) {
+function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen }) {
   const { toast } = useContext(ToastContext);
   const productNameRef = useRef(null);
   const skuNameRef = useRef(null);
@@ -18,6 +18,7 @@ function EditProductModal({ editProductModalRef, productRef }) {
   useEffect(() => {
     editProductModalRef.current.showModal();
     productNameRef.current.focus();
+
   }, [])
 
   const handleOnSubmit = async (e) => {
@@ -54,8 +55,10 @@ function EditProductModal({ editProductModalRef, productRef }) {
 
   }
 
+
+
   return (
-    <dialog ref={editProductModalRef} className="m-auto w-[90%] sm:max-w-4/6 md:max-w-3/5 lg:max-w-lg backdrop:backdrop-contrast-50 p-5 rounded-xl">
+    <dialog ref={editProductModalRef} closedby="none" className="m-auto w-[90%] sm:max-w-4/6 md:max-w-3/5 lg:max-w-lg backdrop:backdrop-contrast-50 p-5 rounded-xl">
       <form className="text-sm sm:text-base" onSubmit={handleOnSubmit} >
         <EditProductForm
           productRef={productRef}
@@ -63,6 +66,7 @@ function EditProductModal({ editProductModalRef, productRef }) {
           productNameError={productNameError}
           skuNameRef={skuNameRef}
           skuError={skuError}
+          setIsEditModalOpen={setIsEditModalOpen}
         />
       </form >
     </dialog >
