@@ -77,7 +77,7 @@ const remove = async (req, res) => {
     return res.status(404).json({ msg: 'Id not found' });
 
   const deletedProduct = await db.orm.public.Product
-    .where(id)
+    .where({ id })
     .delete();
 
   if (!deletedProduct)

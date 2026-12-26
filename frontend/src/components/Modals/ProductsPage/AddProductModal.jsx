@@ -5,6 +5,7 @@ import { useContext } from "react";
 import { ToastContext } from "../../../context/ToastContext";
 import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
 import validateProductData from "../ProductFormValidator";
+import CheckErrorStatus from "../../../utils/CheckErrorStatus";
 
 
 function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
@@ -43,13 +44,10 @@ function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
 
 
   async function submitProduct(datas, form) {
-
     const response = await axios.post('/api/products', datas)
       .catch(({ status }) => {
-        if (status === 502) {
-          toast.error(BAD_GATEWAY);
-          setButtonLoading(false);
-        }
+        CheckErrorStatus(status, toast);
+        setButtonLoading(false);
       });
 
     if (response) {

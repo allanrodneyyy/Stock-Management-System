@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import axios from 'axios';
-import AddProductForm from "./Form/AddProductForm";
 import { useContext } from "react";
 import { ToastContext } from "../../../context/ToastContext";
 import EditProductForm from "./Form/EditProductForm";
 import validateProductData from "../ProductFormValidator";
 import BAD_GATEWAY from "../../../utils/toast/ErrorMessages";
+import CheckErrorStatus from "../../../utils/CheckErrorStatus";
 
 function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen }) {
   const { toast } = useContext(ToastContext);
@@ -37,10 +37,8 @@ function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen 
   async function submitProduct(datas, form) {
     const response = await axios.patch(`/api/products/${productRef.current.id}`, datas)
       .catch(({ status }) => {
-        if (status === 502) {
-          toast.error(BAD_GATEWAY);
-          setButtonLoading(false);
-        }
+        CheckErrorStatus(status, toast);
+        setButtonLoading(false);
       });
 
     console.log(response);
