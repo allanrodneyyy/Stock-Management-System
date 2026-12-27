@@ -13,6 +13,7 @@ import DeleteProductModal from "../components/Products/DeleteProductModal.jsx";
 import EditProductModal from "../components/Products/EditProductModal.jsx";
 import CheckErrorStatus from "../utils/CheckErrorStatus.js";
 import { ClipLoader } from "react-spinners";
+import { MdKeyboardReturn } from "react-icons/md";
 
 function ProductsPage() {
 
@@ -28,6 +29,9 @@ function ProductsPage() {
   const editProductModalRef = useRef(null);
   const productIdRef = useRef(null);
   const productRef = useRef({});
+  const [isSearching, setIsSearching] = useState(false);
+  const [searchingLoading, setIsSearchingLoading] = useState(false);
+
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -69,8 +73,20 @@ function ProductsPage() {
       setIsBeingEdited(false);
       productIdRef.current = null;
     }
-
   }
+
+  const searchProduct = async (e) => {
+    setIsSearching(true)
+    const searchValue = e.target.value;
+
+    if (e.key === 'Enter') {
+
+      setIsSearchingLoading(true);
+      setIsSearching(false)
+    }
+  }
+
+
 
 
   return (
@@ -91,13 +107,26 @@ function ProductsPage() {
           />}
       </div>
 
-      <div className="">
+      <div className="flex items-center gap-2">
         <div className="w-10/12 sm:w-1/4 border 
         border-gray-300 flex items-center px-2 py-1.5 gap-2 rounded-lg
         bg-gray-100">
           <CiSearch size={22} color="gray" />
-          <input type="text" className="w-full outline-0 placeholder:text-sm" name="" id="" placeholder="Search products..." />
+          <input type="text" className="w-full outline-0 placeholder:text-sm text-xs sm:text-sm"
+            name="" id=""
+            placeholder="Search products..."
+            onKeyDown={searchProduct}
+          />
+          {/* <button className="text-xs border border-gray-300 px-1 py-0.5">Enter</button> */}
+          {isSearching && <MdKeyboardReturn />}
         </div>
+
+        {searchingLoading &&
+          <ClipLoader
+            color="#03110e"
+            size={14}
+            speedMultiplier={0.95}
+          />}
       </div>
 
       {/* TABLE FOR REGULAR VIEW */}
