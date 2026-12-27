@@ -1,4 +1,3 @@
-
 const postProduct = {
   product_name: {
     isString: true,
@@ -31,15 +30,28 @@ const postProduct = {
     notEmpty: true
   }
 }
-const searchProduct = {
+
+
+const getId = {
   id: {
     optional: true,
     isInt: true,
     trim: true,
     escape: true,
+    errorMessage: 'Unable to get product'
+  }
+}
+
+const searchProduct = {
+  value: {
+    optional: true,
+    isString: true,
+    escape: true,
     errorMessage: 'Unable to search product'
   }
 }
+
+
 
 const deleteProduct = {
   id: {
@@ -83,4 +95,4 @@ const patchProduct = {
 }
 
 
-export default { postProduct, searchProduct, deleteProduct, patchProduct };
+export default { postProduct, getId, deleteProduct, patchProduct, searchProduct };

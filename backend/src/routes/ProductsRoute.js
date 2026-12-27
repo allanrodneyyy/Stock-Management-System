@@ -7,9 +7,9 @@ import products from '../controller/products/ProductsController.js';
 
 const router = express.Router();
 
-router.get('/', checkSchema(schema.searchProduct), middleware.productCheckInput, products.get);
+router.get('/', checkSchema(schema.searchProduct), middleware.productCheckInput, products.get_and_search);
 
-router.get('/:id', checkSchema(schema.searchProduct), middleware.productCheckInput, products.get);
+router.get('/:id', checkSchema(schema.getId), middleware.productCheckInput, products.getId);
 
 router.post('/', checkSchema(schema.postProduct), middleware.productCheckInput, middleware.checkProductIfExist, products.post)
 

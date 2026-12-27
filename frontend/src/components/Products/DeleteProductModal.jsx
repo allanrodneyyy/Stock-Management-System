@@ -20,12 +20,18 @@ function DeleteProductModal({ deleteProductFormRef, setIsDeleteModalOpen, produc
 
     setIsBeingDeleted(true);
     handleCloseModal(e);
+
+    deleteProduct();
+  }
+
+  const deleteProduct = async (e) => {
     const response = await axios.delete(`/api/products/${productIdRef.current}`)
       .catch(({ status }) => {
         CheckErrorStatus(status);
       });
+
     if (response) {
-      loadProducts();
+      await loadProducts();
       toast.info('Product deleted successfully');
       productIdRef.current = null;
       setIsBeingDeleted(false);

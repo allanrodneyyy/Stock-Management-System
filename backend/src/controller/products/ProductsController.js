@@ -1,12 +1,14 @@
 
+import { or } from '@prisma/orm-family-sql/orm-client';
 import { db } from '../../prisma/db.ts';
 import { matchedData } from 'express-validator';
 
 
-const get = async (req, res) => {
-  const validated = matchedData(req);
+const get_and_search = async (req, res) => {
 
-  if (!validated.id) {
+  const { value } = matchedData(req);
+
+  if (!value) {
     const data =
       await db.orm.public.Product
         .orderBy((product) => product.createdAt.asc())
@@ -21,6 +23,28 @@ const get = async (req, res) => {
 
     return res.status(200).json(data);
   }
+
+  const data =
+    await db.orm.public.Product
+      .orderBy((product) => product.createdAt.asc())
+      .select(
+        "id",
+        "product_name",
+        "product_sku",
+        "product_category",
+        "product_notes"
+      )
+      .where((product) => or(product.product_name.ilike(`%${value}%`),
+        product.product_sku.ilike(`%${value}%`)))
+      .all();
+
+  return res.status(200).json(data);
+
+
+}
+
+const getId = async (req, res) => {
+  const validated = matchedData(req);
 
   const { id, product_name, product_sku, product_category, product_notes } = await db.orm.public.Product
     .first({ id: validated.id });
@@ -87,4 +111,4 @@ const remove = async (req, res) => {
 }
 
 
-export default { get, post, patch, remove }
+export default { get_and_search, post, patch, remove, getId }

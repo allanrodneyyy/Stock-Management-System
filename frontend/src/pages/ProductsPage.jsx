@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import Buttons from "../components/Buttons/Buttons";
 import Subtitle from "../components/Subtitle/Subtitle";
 import Title from "../components/Title/Title";
-import { CiSearch } from "react-icons/ci";
 import AddProductModal from "../components/Products/AddProductModal.jsx";
 import theads from '../utils/Pages/ProductsPage/ProductTHeads.jsx'
 import { Slide, toast, ToastContainer } from "react-toastify";
@@ -13,7 +12,7 @@ import DeleteProductModal from "../components/Products/DeleteProductModal.jsx";
 import EditProductModal from "../components/Products/EditProductModal.jsx";
 import CheckErrorStatus from "../utils/CheckErrorStatus.js";
 import { ClipLoader } from "react-spinners";
-import { MdKeyboardReturn } from "react-icons/md";
+import SearchProduct from "../components/Products/SearchProduct.jsx";
 
 function ProductsPage() {
 
@@ -29,16 +28,13 @@ function ProductsPage() {
   const editProductModalRef = useRef(null);
   const productIdRef = useRef(null);
   const productRef = useRef({});
-  const [isSearching, setIsSearching] = useState(false);
-  const [searchingLoading, setIsSearchingLoading] = useState(false);
-
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
   }
 
-  const loadProducts = async () => {
-    const response = await axios.get('/api/products/')
+  const loadProducts = async (searchValue = '') => {
+    const response = await axios.get(`/api/products?value=${searchValue.trim()}`)
       .catch(({ status }) => {
         CheckErrorStatus(status, toast);
       });
@@ -75,18 +71,6 @@ function ProductsPage() {
     }
   }
 
-  const searchProduct = async (e) => {
-    setIsSearching(true)
-    const searchValue = e.target.value;
-
-    if (e.key === 'Enter') {
-
-      setIsSearchingLoading(true);
-      setIsSearching(false)
-    }
-  }
-
-
 
 
   return (
@@ -107,27 +91,7 @@ function ProductsPage() {
           />}
       </div>
 
-      <div className="flex items-center gap-2">
-        <div className="w-10/12 sm:w-1/4 border 
-        border-gray-300 flex items-center px-2 py-1.5 gap-2 rounded-lg
-        bg-gray-100">
-          <CiSearch size={22} color="gray" />
-          <input type="text" className="w-full outline-0 placeholder:text-sm text-xs sm:text-sm"
-            name="" id=""
-            placeholder="Search products..."
-            onKeyDown={searchProduct}
-          />
-          {/* <button className="text-xs border border-gray-300 px-1 py-0.5">Enter</button> */}
-          {isSearching && <MdKeyboardReturn />}
-        </div>
-
-        {searchingLoading &&
-          <ClipLoader
-            color="#03110e"
-            size={14}
-            speedMultiplier={0.95}
-          />}
-      </div>
+      <SearchProduct loadProducts={loadProducts} />
 
       {/* TABLE FOR REGULAR VIEW */}
       <div className="sm:block overflow-x-auto bg-white h-3/4 border border-gray-200">
@@ -144,56 +108,62 @@ function ProductsPage() {
           </thead>
 
           <tbody className=" ">
-            {!isLoading && products.map((product) =>
-              <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100">
-                <td className="p-3">
-                  {product.product_name}
-                </td>
-                <td className="text-center">
-                  <button className="border px-2 border-gray-200 font-semibold rounded-lg">
-                    {product.product_sku}
-                  </button>
-                </td>
-                <td className="text-center ">
-                  <button className="border px-2 text-xs border-gray-200 font-semibold bg-gray-200 rounded-lg ">
-                    {product.product_category}
-                  </button>
-                </td>
-                <td className="p-2">
-                  {product.product_notes}
-                </td>
-                <td className="p-2">
-                </td>
-                <td className="p-2">
-                </td>
-                <td className="p-2 text-right">
-                  <div className="space-x-1.5 ">
-                    {isBeingEdited && productIdRef.current === product.id ?
-                      <ClipLoader
-                        color="#03110e"
-                        size={14}
-                        speedMultiplier={0.95}
-                      /> : null}
-                    <button className={`hover:cursor-pointer`}
-                      onClick={() => editProduct(product.id)} disabled={isBeingEdited}>
-                      <p>Edit</p>
+            {(!isLoading && products.length > 0) ?
+              products.map((product) =>
+                <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100">
+                  <td className="p-3">
+                    {product.product_name}
+                  </td>
+                  <td className="text-center">
+                    <button className="border px-2 border-gray-200 font-semibold rounded-lg">
+                      {product.product_sku}
                     </button>
-                    {isBeingDeleted && productIdRef.current === product.id ?
-                      <ClipLoader
-                        color="#03110e"
-                        size={14}
-                        speedMultiplier={0.95}
-                      /> : null}
-                    <button className={`hover:cursor-pointer`}
-                      onClick={() => deleteProduct(product.id)} disabled={isBeingDeleted}>
-                      <p>Delete</p>
+                  </td>
+                  <td className="text-center ">
+                    <button className="border px-2 text-xs border-gray-200 font-semibold bg-gray-200 rounded-lg ">
+                      {product.product_category}
                     </button>
+                  </td>
+                  <td className="p-2">
+                    {product.product_notes}
+                  </td>
+                  <td className="p-2">
+                  </td>
+                  <td className="p-2">
+                  </td>
+                  <td className="p-2 text-right">
+                    <div className="space-x-1.5 ">
+                      {isBeingEdited && productIdRef.current === product.id ?
+                        <ClipLoader
+                          color="#03110e"
+                          size={14}
+                          speedMultiplier={0.95}
+                        /> : null}
+                      <button className={`hover:cursor-pointer`}
+                        onClick={() => editProduct(product.id)} disabled={isBeingEdited}>
+                        <p>Edit</p>
+                      </button>
+                      {isBeingDeleted && productIdRef.current === product.id ?
+                        <ClipLoader
+                          color="#03110e"
+                          size={14}
+                          speedMultiplier={0.95}
+                        /> : null}
+                      <button className={`hover:cursor-pointer`}
+                        onClick={() => deleteProduct(product.id)} disabled={isBeingDeleted}>
+                        <p>Delete</p>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
 
-                  </div>
+              ) :
+              <tr className="">
+                <td colSpan={7} className="border-b border-gray-200  text-sm p-2 text-center">
+                  No products found
                 </td>
               </tr>
-
-            )}
+            }
 
             {isLoading &&
               <tr className="">
