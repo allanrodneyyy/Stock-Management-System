@@ -23,8 +23,9 @@ const checkProductIfExist = async (req, res, next) => {
   if (productExist && !product_id) return res.status(400).json({ msg: "Product already exist" });
 
   //For editing
-  if (productExist && product_id && product_id !== productExist.id)
-    return res.status(400).json({ msg: "Product already exist" });
+  if (product_id)
+    if (productExist && productExist.id !== Number(product_id))
+      return res.status(400).json({ msg: "Product already exist" });
 
   next();
 }
