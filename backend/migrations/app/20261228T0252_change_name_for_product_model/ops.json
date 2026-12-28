@@ -1,0 +1,222 @@
+[
+  {
+    "id": "dropColumn.Category.category",
+    "label": "Drop column \"category\" from \"Category\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "category",
+        "table": "Category"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"category\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Category",
+          "category"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"category\" on \"Category\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"category\"",
+        "sql": "ALTER TABLE \"public\".\"Category\" DROP COLUMN \"category\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"category\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Category",
+          "category"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"category\" on \"Category\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.Notes.notes",
+    "label": "Drop column \"notes\" from \"Notes\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "notes",
+        "table": "Notes"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"notes\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Notes",
+          "notes"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"notes\" on \"Notes\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"notes\"",
+        "sql": "ALTER TABLE \"public\".\"Notes\" DROP COLUMN \"notes\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"notes\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Notes",
+          "notes"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"notes\" on \"Notes\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.Category.product_category",
+    "label": "Add column \"product_category\" to \"Category\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "product_category",
+        "table": "Category"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"product_category\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Category",
+          "product_category"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"product_category\" on \"Category\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"product_category\"",
+        "sql": "ALTER TABLE \"public\".\"Category\" ADD COLUMN \"product_category\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"product_category\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Category",
+          "product_category"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"product_category\" on \"Category\""
+        }
+      },
+      {
+        "description": "verify column \"product_category\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Category",
+          "product_category",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Notes.product_notes",
+    "label": "Add column \"product_notes\" to \"Notes\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "product_notes",
+        "table": "Notes"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"product_notes\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Notes",
+          "product_notes"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"product_notes\" on \"Notes\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"product_notes\"",
+        "sql": "ALTER TABLE \"public\".\"Notes\" ADD COLUMN \"product_notes\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"product_notes\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Notes",
+          "product_notes"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"product_notes\" on \"Notes\""
+        }
+      },
+      {
+        "description": "verify column \"product_notes\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Notes",
+          "product_notes",
+          "text"
+        ]
+      }
+    ]
+  }
+]

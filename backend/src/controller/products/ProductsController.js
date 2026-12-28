@@ -16,10 +16,11 @@ const get_and_search = async (req, res) => {
           "id",
           "product_name",
           "product_sku",
-          "product_category",
-          "product_notes"
         )
-        .all();
+        .include("category", (cat) => cat.select("product_category"))
+        .include("notes", (note) => note.select("product_notes")).all();
+
+
 
     return res.status(200).json(data);
   }
@@ -63,17 +64,25 @@ const getId = async (req, res) => {
 }
 
 const post = async (req, res) => {
-  const data = matchedData(req);
-  const { id, product_name, product_sku, product_category, product_notes } =
-    await db.orm.public.Product.create(data);
+  const { product_name, product_sku, product_category, product_notes } = matchedData(req);
 
-  res.status(201).json({
-    id,
-    product_name,
-    product_sku,
-    product_category,
-    product_notes
-  });
+  const data = await db.transaction(async (wr) => {
+    const product = await wr.orm.public.Product.create({ product_name, product_sku });
+    const category = await wr.orm.public.Category.create({ productId: product.id, category: product_category });
+    const notes = await wr.orm.public.Notes.create({ productId: product.id, notes: product_notes });
+    return { product, category, notes }
+  })
+
+
+  // res.status(201).json({
+  //   id,
+  //   product_name,
+  //   product_sku,
+  //   product_category,
+  //   product_notes
+  // });
+
+  res.status(201).json(data);
 }
 
 const patch = async (req, res) => {

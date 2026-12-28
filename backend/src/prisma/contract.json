@@ -31,29 +31,56 @@
         "models": {
           "Category": {
             "fields": {
-              "category": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
               "id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
+              },
+              "productId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "product_category": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
-            "relations": {},
+            "relations": {
+              "product": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "productId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Product",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
-                "category": {
-                  "column": "category"
-                },
                 "id": {
                   "column": "id"
+                },
+                "productId": {
+                  "column": "productId"
+                },
+                "product_category": {
+                  "column": "product_category"
                 }
               },
               "namespaceId": "public",
@@ -69,7 +96,14 @@
                   "kind": "scalar"
                 }
               },
-              "notes": {
+              "productId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "product_notes": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -77,14 +111,34 @@
                 }
               }
             },
-            "relations": {},
+            "relations": {
+              "product": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "productId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Product",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
                 "id": {
                   "column": "id"
                 },
-                "notes": {
-                  "column": "notes"
+                "productId": {
+                  "column": "productId"
+                },
+                "product_notes": {
+                  "column": "product_notes"
                 }
               },
               "namespaceId": "public",
@@ -110,22 +164,8 @@
                   "kind": "scalar"
                 }
               },
-              "product_category": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
               "product_name": {
                 "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "product_notes": {
-                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -149,7 +189,38 @@
                 }
               }
             },
-            "relations": {},
+            "relations": {
+              "category": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "productId"
+                  ]
+                },
+                "to": {
+                  "model": "Category",
+                  "namespace": "public"
+                }
+              },
+              "notes": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "productId"
+                  ]
+                },
+                "to": {
+                  "model": "Notes",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
                 "createdAt": {
@@ -158,14 +229,8 @@
                 "id": {
                   "column": "id"
                 },
-                "product_category": {
-                  "column": "product_category"
-                },
                 "product_name": {
                   "column": "product_name"
-                },
-                "product_notes": {
-                  "column": "product_notes"
                 },
                 "product_sku": {
                   "column": "product_sku"
@@ -287,11 +352,6 @@
           "table": {
             "Category": {
               "columns": {
-                "category": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
-                },
                 "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -300,10 +360,49 @@
                     "kind": "function"
                   },
                   "nullable": false
+                },
+                "productId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "product_category": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 }
               },
-              "foreignKeys": [],
-              "indexes": [],
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Category_productId_idx_5858600a"
+                  },
+                  "source": {
+                    "columns": [
+                      "productId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Category"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Product"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "productId"
+                  ],
+                  "name": "Category_productId_idx_5858600a",
+                  "prefix": "Category_productId_idx",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -322,14 +421,48 @@
                   },
                   "nullable": false
                 },
-                "notes": {
+                "productId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "product_notes": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
                 }
               },
-              "foreignKeys": [],
-              "indexes": [],
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Notes_productId_idx_5858600a"
+                  },
+                  "source": {
+                    "columns": [
+                      "productId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Notes"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Product"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "productId"
+                  ],
+                  "name": "Notes_productId_idx_5858600a",
+                  "prefix": "Notes_productId_idx",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -360,20 +493,10 @@
                   },
                   "nullable": false
                 },
-                "product_category": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
-                },
                 "product_name": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
-                },
-                "product_notes": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
                 },
                 "product_sku": {
                   "codecId": "pg/text@1",
@@ -485,7 +608,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "a7a7348039b66e2a9274304954f3a608ec5334b323c9b35b934c79cf7e8944ce"
+    "storageHash": "bc8dd485af88f35d08524d1c3dab29c3e22daba4afa116b290622f68ff5eea46"
   },
   "execution": {
     "executionHash": "ab70b4820d22e9a2b120f619c18e782d6cb4c482f4dc62a3f7e99e3ecfb80608",

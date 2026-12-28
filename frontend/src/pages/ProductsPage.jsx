@@ -110,6 +110,7 @@ function ProductsPage() {
           <tbody className=" ">
             {(!isLoading && products.length > 0) ?
               products.map((product) =>
+
                 <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100">
                   <td className="p-3">
                     {product.product_name}
@@ -121,11 +122,11 @@ function ProductsPage() {
                   </td>
                   <td className="text-center p-3">
                     <button className="border px-2 text-xs border-gray-200 font-semibold bg-gray-200 rounded-lg ">
-                      {product.product_category}
+                      {product.category.map(({ product_category }) => product_category)}
                     </button>
                   </td>
                   <td className=" text-left p-3">
-                    {product.product_notes}
+                    {product.notes.map(({ product_notes }) => product_notes)}
                   </td>
                   <td className="p-3">
                   </td>

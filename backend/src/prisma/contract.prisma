@@ -8,13 +8,13 @@ model User {
 }
 
 model Product {
-  id               Int      @id @default(autoincrement())
-  product_sku      String
-  product_name     String
-  product_category String?
-  product_notes    String?
-  createdAt        DateTime @default(now()) @onCreate(now())
-  updatedAt        DateTime @default(now())
+  id           Int        @id @default(autoincrement())
+  product_sku  String
+  product_name String
+  notes        Notes[]
+  category     Category[]
+  createdAt    DateTime   @default(now()) @onCreate(now())
+  updatedAt    DateTime   @default(now())
 }
 
 model Product_Quantity {
@@ -23,11 +23,15 @@ model Product_Quantity {
 }
 
 model Notes {
-  id    Int     @id @default(autoincrement())
-  notes String?
+  id            Int     @id @default(autoincrement())
+  product_notes String?
+  productId     Int
+  product       Product @relation(fields: [productId], references: [id])
 }
 
 model Category {
-  id       Int     @id @default(autoincrement())
-  category String?
+  id               Int     @id @default(autoincrement())
+  product_category String?
+  productId        Int
+  product          Product @relation(fields: [productId], references: [id])
 }
