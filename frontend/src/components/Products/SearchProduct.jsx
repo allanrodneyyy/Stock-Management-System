@@ -37,7 +37,7 @@ function SearchProduct({ loadProducts }) {
         <CiSearch size={22} color="gray" />
         <input type="text" className="w-full outline-0 placeholder:text-sm text-xs sm:text-sm"
           name="" id=""
-          placeholder="Search products..."
+          placeholder="Search product name or sku..."
           onKeyUp={searchProduct}
         />
         {/* <button className="text-xs border border-gray-300 px-1 py-0.5">Enter</button> */}

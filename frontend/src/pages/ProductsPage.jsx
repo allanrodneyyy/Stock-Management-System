@@ -114,24 +114,24 @@ function ProductsPage() {
                   <td className="p-3">
                     {product.product_name}
                   </td>
-                  <td className="text-center">
+                  <td className="text-center p-3">
                     <button className="border px-2 border-gray-200 font-semibold rounded-lg">
                       {product.product_sku}
                     </button>
                   </td>
-                  <td className="text-center ">
+                  <td className="text-center p-3">
                     <button className="border px-2 text-xs border-gray-200 font-semibold bg-gray-200 rounded-lg ">
                       {product.product_category}
                     </button>
                   </td>
-                  <td className="p-2">
+                  <td className=" text-left p-3">
                     {product.product_notes}
                   </td>
-                  <td className="p-2">
+                  <td className="p-3">
                   </td>
-                  <td className="p-2">
+                  <td className="p-3">
                   </td>
-                  <td className="p-2 text-right">
+                  <td className="p-3 text-right">
                     <div className="space-x-1.5 ">
                       {isBeingEdited && productIdRef.current === product.id ?
                         <ClipLoader
@@ -158,6 +158,7 @@ function ProductsPage() {
                 </tr>
 
               ) :
+              !isLoading &&
               <tr className="">
                 <td colSpan={7} className="border-b border-gray-200  text-sm p-2 text-center">
                   No products found

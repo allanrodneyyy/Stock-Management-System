@@ -8,7 +8,8 @@ const normalView = [{
   align: 'text-center'
 }, {
   id: 2,
-  name: "Category"
+  name: "Category",
+  align: 'text-center'
 }, {
   id: 3,
   name: "Description",
