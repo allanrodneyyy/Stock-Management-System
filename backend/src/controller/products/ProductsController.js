@@ -18,11 +18,24 @@ const get_and_search = async (req, res) => {
           "product_sku",
         )
         .include("category", (cat) => cat.select("product_category"))
-        .include("notes", (note) => note.select("product_notes")).all();
+        .include("notes", (note) => note.select("product_notes"))
+        .all();
 
+    const x = data.map(({ id, product_name, product_sku, category, notes }) => {
 
+      const product_category = category.map((cat) => cat.product_category).join();
+      const product_notes = notes.map((note) => note.product_notes).join();
 
-    return res.status(200).json(data);
+      return ({
+        id,
+        product_name,
+        product_sku,
+        product_category,
+        product_notes
+      })
+    })
+
+    return res.status(200).json(x);
   }
 
   const data =
@@ -66,23 +79,24 @@ const getId = async (req, res) => {
 const post = async (req, res) => {
   const { product_name, product_sku, product_category, product_notes } = matchedData(req);
 
-  const data = await db.transaction(async (wr) => {
+  const { product, category, notes } = await db.transaction(async (wr) => {
     const product = await wr.orm.public.Product.create({ product_name, product_sku });
-    const category = await wr.orm.public.Category.create({ productId: product.id, category: product_category });
-    const notes = await wr.orm.public.Notes.create({ productId: product.id, notes: product_notes });
-    return { product, category, notes }
+    const category = await wr.orm.public.Category.create({ productId: product.id, product_category });
+    const notes = await wr.orm.public.Notes.create({ productId: product.id, product_notes });
+    return { product, category, notes };
   })
 
 
-  // res.status(201).json({
-  //   id,
-  //   product_name,
-  //   product_sku,
-  //   product_category,
-  //   product_notes
-  // });
+  res.status(201).json({
+    id: product.id,
+    product_name: product.product_name,
+    product_sku: product.product_sku,
+    product_category: category.product_category,
+    product_notes: notes.product_notes
+  }
 
-  res.status(201).json(data);
+  );
+
 }
 
 const patch = async (req, res) => {

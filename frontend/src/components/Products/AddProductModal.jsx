@@ -54,6 +54,7 @@ function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
       toast.success('Successfully created a product');
       form.reset();
       setIsModalOpen(false);
+      console.log(response.data);
       setProducts(prev => ([...prev, response.data]))
     }
 
