@@ -4,15 +4,25 @@ import Buttons from "../components/Buttons/Buttons";
 import { CiSearch } from "react-icons/ci";
 import theads from "../utils/Pages/StockManagement/StockTheads";
 import ActionButtons from "../components/Stock Management/ActionButtons";
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
+import { useContext, useEffect } from "react";
+import { ProductsContext } from '../context/Products/ProductsContext.jsx'
 
 function StockManagementPage() {
+
+  const { loadProducts, products, isLoading } = useContext(ProductsContext);
+  useEffect(() => {
+    loadProducts();
+  }, [])
+
   return (
     <>
       <section className="p-5 flex-1 space-y-5 bg-gray-50">
         <div className="flex flex-row justify-between items-center flex-wrap gap-2">
           <div className="">
             <Title titleName={'Stock Management'} />
-            <Subtitle subtitle={'Track and manage inventory across warehouses'} />
+            <Subtitle subtitle={'Track and manage inventory across storages'} />
           </div>
 
           <Buttons action={'add'} title={'Add Stock Record'} />
@@ -53,37 +63,56 @@ function StockManagementPage() {
             </thead>
 
             <tbody className="">
-              <tr className="border-b border-gray-200  text-sm hover:bg-gray-100">
-                <td className="p-3">
-                  <div>
-                    <p>Product Name</p>
-                    <p className="text-gray-500">SKU-001</p>
-                  </div>
-                </td>
-                <td className="text-left p-3">
-                  Main Distribution Center
-                </td>
-                <td className="text-right p-3">
-                  9
-                </td>
-                <td className="text-right p-3">
-                  50
-                </td>
-                <td className="text-right p-3">
-                  50
-                </td>
-                <td className="p-3">
-                  <button className="border px-2 border-gray-200 font-semibold rounded-lg">
-                    Normal
-                  </button>
-                </td>
-                <td className="p-3 text-left">
-                  20/12/2026
-                </td>
-                <td className="p-3 text-right ">
-                  <ActionButtons />
-                </td>
-              </tr>
+              {(!isLoading && products.length > 0) ?
+                products.map((product) =>
+                  <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100">
+                    <td className="p-3">
+                      <div>
+                        <p>{product.product_name}</p>
+                        <p className="text-gray-500">{product.product_sku}</p>
+                      </div>
+                    </td>
+                    <td className="text-left p-3">
+                      Main Distribution Center
+                    </td>
+                    <td className="text-right p-3">
+                      9
+                    </td>
+                    <td className="text-right p-3">
+                      50
+                    </td>
+                    <td className="text-right p-3">
+                      50
+                    </td>
+                    <td className="p-3">
+                      <button className="border px-2 border-gray-200 font-semibold rounded-lg">
+                        Normal
+                      </button>
+                    </td>
+                    <td className="p-3 text-left">
+                      20/12/2026
+                    </td>
+                    <td className="p-3 text-right ">
+                      <ActionButtons />
+                    </td>
+                  </tr>
+                ) :
+                !isLoading &&
+                <tr className="">
+                  <td colSpan={8} className="border-b border-gray-200  text-sm p-2 text-center">
+                    No products found
+                  </td>
+                </tr>
+              }
+
+              {isLoading &&
+                <tr className="">
+                  <td colSpan={8} className="p-2">
+                    <Skeleton count={5} height={25} />
+                  </td>
+                </tr>
+              }
+
             </tbody>
           </table>
         </div >

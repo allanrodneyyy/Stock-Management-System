@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import Buttons from "../components/Buttons/Buttons";
 import Subtitle from "../components/Subtitle/Subtitle";
 import Title from "../components/Title/Title";
@@ -13,15 +13,15 @@ import EditProductModal from "../components/Products/EditProductModal.jsx";
 import CheckErrorStatus from "../utils/CheckErrorStatus.js";
 import { ClipLoader } from "react-spinners";
 import SearchProduct from "../components/Products/SearchProduct.jsx";
+import { ProductsContext } from "../context/Products/ProductsContext.jsx";
 
 function ProductsPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [isBeingEdited, setIsBeingEdited] = useState(false);
-  const [products, setProducts] = useState([]);
+  // const [products, setProducts] = useState([]);
   const [isBeingDeleted, setIsBeingDeleted] = useState(false);
   const addProductModalRef = useRef(null);
   const deleteProductFormRef = useRef(null);
@@ -29,21 +29,10 @@ function ProductsPage() {
   const productIdRef = useRef(null);
   const productRef = useRef({});
 
+  const { loadProducts, products, isLoading, setIsLoading } = useContext(ProductsContext);
+
   const handleOpenModal = () => {
     setIsModalOpen(true);
-  }
-
-  const loadProducts = async (searchValue = '') => {
-    const response = await axios.get(`/api/products?value=${searchValue.trim()}`)
-      .catch(({ status }) => {
-        CheckErrorStatus(status, toast);
-      });
-
-
-    if (response) {
-      setIsLoading(false);
-      setProducts(response.data);
-    }
   }
 
   useEffect(() => {
@@ -89,11 +78,10 @@ function ProductsPage() {
           <AddProductModal
             addProductModalRef={addProductModalRef}
             setIsModalOpen={setIsModalOpen}
-            setProducts={setProducts}
           />}
       </div>
 
-      <SearchProduct loadProducts={loadProducts} />
+      <SearchProduct />
 
       {/* TABLE FOR REGULAR VIEW */}
       <div className="sm:block overflow-x-auto bg-white h-3/4 border border-gray-200">

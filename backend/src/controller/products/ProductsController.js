@@ -29,6 +29,7 @@ const get_and_search = async (req, res) => {
       )
       .include("category", (cat) => cat.select("product_category"))
       .include("notes", (note) => note.select("product_notes"))
+      .limit(10)
       .all();
 
   if (value)
@@ -95,6 +96,7 @@ const post = async (req, res) => {
     const product = await wr.orm.public.Product.create({ product_name, product_sku });
     const category = await wr.orm.public.Category.create({ productId: product.id, product_category });
     const notes = await wr.orm.public.Notes.create({ productId: product.id, product_notes });
+    const products_quantity = await wr.orm.public.Product_Quantity.create({ productId: product.id, quantity: 0, min_threshold: 0, reorder_quantity: 0 });
     return { product, category, notes };
   })
 

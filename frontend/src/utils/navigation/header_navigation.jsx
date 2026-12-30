@@ -22,6 +22,6 @@ export const header_navigation = [{
 }, , {
   id: 3,
   name: 'Stock Management',
-  link: '/stock_management',
+  link: 'stocks',
   icon: <SlSocialDropbox size={22} />
 }]

@@ -1,10 +1,12 @@
 import { ClipLoader } from "react-spinners";
-import { CiSearch, CiCircleRemove } from "react-icons/ci";
+import { CiSearch } from "react-icons/ci";
 import { MdKeyboardReturn } from "react-icons/md";
-import { useState, useRef } from "react";
+import { useContext, useState } from "react";
+import { ProductsContext } from "../../context/Products/ProductsContext";
 
-function SearchProduct({ loadProducts }) {
+function SearchProduct() {
 
+  const { loadProducts } = useContext(ProductsContext);
   const [isSearching, setIsSearching] = useState(false);
   const [searchingLoading, setIsSearchingLoading] = useState(false);
 

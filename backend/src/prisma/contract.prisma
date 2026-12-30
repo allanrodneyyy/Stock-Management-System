@@ -8,30 +8,41 @@ model User {
 }
 
 model Product {
-  id           Int        @id @default(autoincrement())
+  id           Int                @id @default(autoincrement())
   product_sku  String
   product_name String
   notes        Notes[]
   category     Category[]
-  createdAt    DateTime   @default(now()) @onCreate(now())
-  updatedAt    DateTime   @default(now())
+  quantity     Product_Quantity[]
+  createdAt    DateTime           @default(now()) @onCreate(now())
+  updatedAt    DateTime           @default(now())
 }
 
 model Product_Quantity {
-  id       Int @id @default(autoincrement())
-  quantity Int
+  id               Int      @id @default(autoincrement())
+  quantity         Int
+  min_threshold    Int
+  reorder_quantity Int
+  productId        Int
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt        DateTime @default(now()) @onCreate(now())
+  updatedAt        DateTime @default(now())
 }
 
 model Notes {
-  id            Int     @id @default(autoincrement())
+  id            Int      @id @default(autoincrement())
   product_notes String?
   productId     Int
-  product       Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt     DateTime @default(now()) @onCreate(now())
+  updatedAt     DateTime @default(now())
 }
 
 model Category {
-  id               Int     @id @default(autoincrement())
+  id               Int      @id @default(autoincrement())
   product_category String?
   productId        Int
-  product          Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt        DateTime @default(now()) @onCreate(now())
+  updatedAt        DateTime @default(now())
 }

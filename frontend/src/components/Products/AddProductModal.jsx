@@ -5,11 +5,13 @@ import { useContext } from "react";
 import { ToastContext } from "../../context/ToastContext";
 import validateProductData from "../../utils/ProductFormValidator";
 import CheckErrorStatus from "../../utils/CheckErrorStatus";
+import { ProductsContext } from "../../context/Products/ProductsContext";
 
 
-function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
+function AddProductModal({ setIsModalOpen, addProductModalRef }) {
 
   const { toast } = useContext(ToastContext);
+  const { setProducts } = useContext(ProductsContext);
 
   const productNameRef = useRef(null);
   const skuNameRef = useRef(null);
@@ -54,7 +56,6 @@ function AddProductModal({ setIsModalOpen, addProductModalRef, setProducts }) {
       toast.success('Successfully created a product');
       form.reset();
       setIsModalOpen(false);
-      console.log(response.data);
       setProducts(prev => ([...prev, response.data]))
     }
 
