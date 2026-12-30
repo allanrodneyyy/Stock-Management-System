@@ -2,14 +2,37 @@
 import { or } from '@prisma/orm-family-sql/orm-client';
 import { db } from '../../prisma/db.ts';
 import { matchedData } from 'express-validator';
+import { constants } from 'buffer';
 
+
+const flattenCategoryArray = (arr) => {
+  return arr.map((data) => data.product_category).join();
+}
+
+const flattenNotesArray = (arr) => {
+  return arr.map((data) => data.product_notes).join();
+}
 
 const get_and_search = async (req, res) => {
 
   const { value } = matchedData(req);
 
-  if (!value) {
-    const data =
+  let data = '';
+
+  if (!value)
+    data = await db.orm.public.Product
+      .orderBy((product) => product.createdAt.asc())
+      .select(
+        "id",
+        "product_name",
+        "product_sku",
+      )
+      .include("category", (cat) => cat.select("product_category"))
+      .include("notes", (note) => note.select("product_notes"))
+      .all();
+
+  if (value)
+    data =
       await db.orm.public.Product
         .orderBy((product) => product.createdAt.asc())
         .select(
@@ -19,52 +42,41 @@ const get_and_search = async (req, res) => {
         )
         .include("category", (cat) => cat.select("product_category"))
         .include("notes", (note) => note.select("product_notes"))
+        .where((product) => or(product.product_name.ilike(`%${value}%`),
+          product.product_sku.ilike(`%${value}%`)))
         .all();
 
-    const x = data.map(({ id, product_name, product_sku, category, notes }) => {
 
-      const product_category = category.map((cat) => cat.product_category).join();
-      const product_notes = notes.map((note) => note.product_notes).join();
+  const flattenData = data.map(({ id, product_name, product_sku, category, notes }) => {
+    const product_category = flattenCategoryArray(category);
+    const product_notes = flattenNotesArray(notes);
 
-      return ({
-        id,
-        product_name,
-        product_sku,
-        product_category,
-        product_notes
-      })
-    })
+    return ({
+      id,
+      product_name,
+      product_sku,
+      product_category,
+      product_notes
+    });
+  });
 
-    return res.status(200).json(x);
-  }
-
-  const data =
-    await db.orm.public.Product
-      .orderBy((product) => product.createdAt.asc())
-      .select(
-        "id",
-        "product_name",
-        "product_sku",
-        "product_category",
-        "product_notes"
-      )
-      .where((product) => or(product.product_name.ilike(`%${value}%`),
-        product.product_sku.ilike(`%${value}%`)))
-      .all();
-
-  return res.status(200).json(data);
-
-
+  return res.status(200).json(flattenData);
 }
 
 const getId = async (req, res) => {
   const validated = matchedData(req);
 
-  const { id, product_name, product_sku, product_category, product_notes } = await db.orm.public.Product
-    .first({ id: validated.id });
+  const { id, product_name, product_sku, category, notes } = await db.orm.public.Product
+    .include("category", (cat) => cat.select("product_category"))
+    .include("notes", (note) => note.select("product_notes"))
+    .first({ id: validated.id })
+
 
   if (!id)
     return res.status(404).json({ message: 'Product not found' });
+
+  const product_category = category.map((cat) => cat.product_category).join();
+  const product_notes = notes.map((note) => note.product_notes).join();
 
   return res.status(200).json({
     id,
@@ -101,20 +113,22 @@ const post = async (req, res) => {
 
 const patch = async (req, res) => {
   const product_id = req.params.id;
-  const data = matchedData(req);
+  const { product_name, product_sku, product_category, product_notes } = matchedData(req);
+  let category, notes;
 
-  const { id, product_name, product_sku, product_category, product_notes } =
-    await db.orm.public.Product
-      .where({ id: product_id })
-      .update(data);
+  const response = await db.transaction(async (wr) => {
+    const product = await wr.orm.public.Product.where({ id: product_id }).update({ product_name, product_sku });
+    if (product_category)
+      category = await wr.orm.public.Category.where({ productId: product_id }).update({ product_category });
+    if (product_notes)
+      notes = await wr.orm.public.Notes.where({ productId: product_id }).update({ product_notes });
 
-  res.status(200).json({
-    id,
-    product_name,
-    product_sku,
-    product_category,
-    product_notes
-  });
+
+    return { product, category, notes };
+  })
+
+  if (response)
+    res.sendStatus(204);
 }
 
 const remove = async (req, res) => {

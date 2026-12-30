@@ -61,6 +61,8 @@ function ProductsPage() {
     const response = await axios.get(`/api/products/${id}`)
       .catch(({ status }) => {
         CheckErrorStatus(status, toast);
+        setIsBeingEdited(false);
+        productIdRef.current = null;
       });
 
     if (response) {

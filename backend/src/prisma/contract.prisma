@@ -26,12 +26,12 @@ model Notes {
   id            Int     @id @default(autoincrement())
   product_notes String?
   productId     Int
-  product       Product @relation(fields: [productId], references: [id])
+  product       Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 }
 
 model Category {
   id               Int     @id @default(autoincrement())
   product_category String?
   productId        Int
-  product          Product @relation(fields: [productId], references: [id])
+  product          Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 }
