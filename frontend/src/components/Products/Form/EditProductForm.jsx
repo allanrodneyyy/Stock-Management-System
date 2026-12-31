@@ -44,7 +44,7 @@ function EditProductForm({ productRef, productNameRef, productNameError, skuName
           </section> */}
       </header>
       <section className="grid grid-cols-2 gap-y-2 gap-x-4 mb-5">
-        <div className="space-y-0.5">
+        <div className="col-span-2  sm:col-span-1 space-y-0.5">
           <Labels.Labels text={"Product Name"} labelFor={"product_name"} isRequired={true} />
           <input className="
             bg-gray-100
@@ -57,7 +57,7 @@ function EditProductForm({ productRef, productNameRef, productNameError, skuName
 
           {productNameError && <Labels.ErrorLabel text={'Please enter a product name'} />}
         </div>
-        <div className="space-y-0.5">
+        <div className="col-span-2  sm:col-span-1 space-y-0.5">
           <Labels.Labels text={"SKU"} labelFor={"product_sku"} isRequired={true} />
           <input className="
             bg-gray-100

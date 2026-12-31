@@ -73,7 +73,7 @@ function ProductsPage() {
   }
 
   return (
-    <section className="p-5 flex-1 space-y-5 bg-gray-50">
+    <section className="p-5 flex-1 space-y-5 bg-gray-50 w-1/2">
       <div className="flex flex-row justify-between items-center">
         <div className="">
           <Title titleName={'Products'} />
@@ -175,13 +175,13 @@ function ProductsPage() {
             }
 
           </tbody>
-          <tfoot className="border-b border-gray-200">
-            <tr >
+          {products.length > 0 && <tfoot className="border-b border-gray-200">
+            <tr>
               <td className="text-right p-2" colSpan={7} >
                 <Paginate numberOfItems={numberOfItems} event={handleClickOnPaginate} pageNumber={pageNumber} />
               </td>
             </tr>
-          </tfoot>
+          </tfoot>}
         </table>
       </div >
 

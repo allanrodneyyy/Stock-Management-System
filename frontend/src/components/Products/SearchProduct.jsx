@@ -37,7 +37,7 @@ function SearchProduct() {
 
   return (
     <div className="flex items-center gap-2">
-      <div className="w-10/12 sm:w-1/4 border 
+      <div className="w-sm lg:w-md max-w-md border 
         border-gray-300 flex items-center px-2 py-1.5 gap-2 rounded-lg
         bg-gray-100">
         <CiSearch size={22} color="gray" />

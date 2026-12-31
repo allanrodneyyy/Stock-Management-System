@@ -25,7 +25,7 @@ function App() {
 
   const loadProducts = async (searchString = '', page = 1) => {
     setPageNumber(page);
-    setIsLoading(true);
+    // setIsLoading(true);
     const response = await axios.get(`/api/products?value=${searchString.trim()}&page=${page}`)
       .catch(({ status }) => {
         CheckErrorStatus(status, toast);

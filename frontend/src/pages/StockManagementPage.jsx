@@ -18,7 +18,7 @@ function StockManagementPage() {
 
   return (
     <>
-      <section className="p-5 flex-1 space-y-5 bg-gray-50">
+      <section className="p-5 flex-1 space-y-5 bg-gray-50 w-1/2">
         <div className="flex flex-row justify-between items-center flex-wrap gap-2">
           <div className="">
             <Title titleName={'Stock Management'} />
@@ -50,7 +50,7 @@ function StockManagementPage() {
         </div>
 
         {/* TABLE FOR REGULAR VIEW */}
-        <div className="sm:block overflow-x-auto bg-white h-3/4 border border-gray-200">
+        <div className="sm:block overflow-x-auto bg-white h-content border border-gray-200">
           <table className="sm:w-full table-auto">
             <thead className="border-b border-gray-200 w-full ">
               <tr>
