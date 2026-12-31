@@ -16,13 +16,12 @@ import SearchProduct from "../components/Products/SearchProduct.jsx";
 import { ProductsContext } from "../context/Products/ProductsContext.jsx";
 import Paginate from "../components/Paginate.jsx";
 
-function ProductsPage({ numberOfItems }) {
+function ProductsPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isBeingEdited, setIsBeingEdited] = useState(false);
-  const [pageNumber, setPageNumber] = useState(1);
   const [isBeingDeleted, setIsBeingDeleted] = useState(false);
   const addProductModalRef = useRef(null);
   const deleteProductFormRef = useRef(null);
@@ -30,7 +29,7 @@ function ProductsPage({ numberOfItems }) {
   const productIdRef = useRef(null);
   const productRef = useRef({});
 
-  const { loadProducts, products, isLoading, setIsLoading } = useContext(ProductsContext);
+  const { loadProducts, products, isLoading, setIsLoading, searchValue, pageNumber, setPageNumber, numberOfItems } = useContext(ProductsContext);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -65,8 +64,12 @@ function ProductsPage({ numberOfItems }) {
 
 
   const handleClickOnPaginate = (page) => {
-    setPageNumber(page);
-    loadProducts('', page);
+    const oldPage = pageNumber;
+
+    if (oldPage !== page) {
+      setPageNumber(page);
+      loadProducts(searchValue, page);
+    }
   }
 
   return (
@@ -87,7 +90,7 @@ function ProductsPage({ numberOfItems }) {
           />}
       </div>
 
-      <SearchProduct />
+      <SearchProduct setPageNumber={setPageNumber} />
 
       {/* TABLE FOR REGULAR VIEW */}
       <div className="sm:block overflow-x-auto bg-white h-content border border-gray-200">
@@ -138,7 +141,7 @@ function ProductsPage({ numberOfItems }) {
                         /> : null}
                       <button className={`hover:cursor-pointer`}
                         onClick={() => editProduct(product.id)} disabled={isBeingEdited}>
-                        <p>Edit</p>
+                        <span>Edit</span>
                       </button>
                       {isBeingDeleted && productIdRef.current === product.id ?
                         <ClipLoader
@@ -148,7 +151,7 @@ function ProductsPage({ numberOfItems }) {
                         /> : null}
                       <button className={`hover:cursor-pointer`}
                         onClick={() => deleteProduct(product.id)} disabled={isBeingDeleted}>
-                        <p>Delete</p>
+                        <span>Delete</span>
                       </button>
                     </div>
                   </td>

@@ -16,12 +16,17 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const toast = new Toast();
   // const [numberOfItems, setNumberOfItems] = useState(0);
-  const numberOfItems = useRef(0)
+  const [numberOfItems, setNumberOfItems] = useState(0);
+  const [searchValue, setSearchValue] = useState('');
+  const [pageNumber, setPageNumber] = useState(1);
 
 
-  const loadProducts = async (searchValue = '', page = 1) => {
+
+
+  const loadProducts = async (searchString = '', page = 1) => {
+    setPageNumber(page);
     setIsLoading(true);
-    const response = await axios.get(`/api/products?value=${searchValue.trim()}&page=${page}`)
+    const response = await axios.get(`/api/products?value=${searchString.trim()}&page=${page}`)
       .catch(({ status }) => {
         CheckErrorStatus(status, toast);
       });
@@ -29,7 +34,7 @@ function App() {
     if (response) {
       setIsLoading(false);
       setProducts(response.data.flattenData);
-      numberOfItems.current = response.data.numberOfItems;
+      setNumberOfItems(response.data.numberOfItems);
     }
   }
 
@@ -42,10 +47,14 @@ function App() {
         <Header setShowHamburgerIcon={setShowHamburgerIcon} />
         <div className='flex min-h-screen sm:static relative'>
           <Aside showHamburgerIcon={showHamburgerIcon} />
-          <ProductsContext value={{ loadProducts, products, setProducts, isLoading, setIsLoading }}>
+          <ProductsContext value={{
+            loadProducts, products, setProducts,
+            isLoading, setIsLoading, searchValue, setSearchValue,
+            pageNumber, setPageNumber, numberOfItems
+          }}>
             <Routes>
 
-              <Route path="products" element={<ProductsPage numberOfItems={numberOfItems} />} />
+              <Route path="products" element={<ProductsPage />} />
               <Route path="stocks" element={<StockManagementPage />} />
 
             </Routes>

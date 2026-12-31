@@ -6,9 +6,11 @@ import EditProductForm from "./Form/EditProductForm";
 import validateProductData from "../../utils/ProductFormValidator.jsx";
 import BAD_GATEWAY from "../../utils/toast/ErrorMessages";
 import CheckErrorStatus from "../../utils/CheckErrorStatus";
+import { ProductsContext } from "../../context/Products/ProductsContext.jsx";
 
 function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen, loadProducts }) {
   const { toast } = useContext(ToastContext);
+  const { searchValue, pageNumber } = useContext(ProductsContext);
   const productNameRef = useRef(null);
   const skuNameRef = useRef(null);
 
@@ -47,7 +49,7 @@ function EditProductModal({ editProductModalRef, productRef, setIsEditModalOpen,
       toast.success('Successfully updated the product');
       form.reset();
       setIsEditModalOpen(false);
-      loadProducts();
+      loadProducts(searchValue, pageNumber);
     }
   }
 
