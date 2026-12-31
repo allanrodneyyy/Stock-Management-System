@@ -8,10 +8,10 @@ import CheckErrorStatus from "../../utils/CheckErrorStatus";
 import { ProductsContext } from "../../context/Products/ProductsContext";
 
 
-function AddProductModal({ setIsModalOpen, addProductModalRef }) {
+function AddProductModal({ setIsModalOpen, addProductModalRef, pageNumber }) {
 
   const { toast } = useContext(ToastContext);
-  const { setProducts } = useContext(ProductsContext);
+  const { setProducts, loadProducts } = useContext(ProductsContext);
 
   const productNameRef = useRef(null);
   const skuNameRef = useRef(null);
@@ -56,7 +56,7 @@ function AddProductModal({ setIsModalOpen, addProductModalRef }) {
       toast.success('Successfully created a product');
       form.reset();
       setIsModalOpen(false);
-      setProducts(prev => ([...prev, response.data]))
+      loadProducts('', pageNumber);
     }
 
   }
