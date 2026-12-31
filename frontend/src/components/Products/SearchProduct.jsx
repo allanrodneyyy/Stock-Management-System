@@ -6,24 +6,28 @@ import { ProductsContext } from "../../context/Products/ProductsContext";
 
 function SearchProduct() {
 
-  const { loadProducts } = useContext(ProductsContext);
+  const { loadProducts, setSearchValue, searchValue, pageNumber } = useContext(ProductsContext);
   const [isSearching, setIsSearching] = useState(false);
   const [searchingLoading, setIsSearchingLoading] = useState(false);
 
   const searchProduct = async (e) => {
-    let searchValue = e.target.value;
+    const search = e.target.value.trim();
+    const prevSearch = searchValue;
     setIsSearching(true);
+    setSearchValue(search);
 
-    if (e.key === 'Enter' && searchValue != '') {
+    if (e.key === 'Enter' && search !== "") {
       setIsSearchingLoading(true);
-      await loadProducts(searchValue);
+      await loadProducts(search, pageNumber);
       disableLoadingAndHideEnterIcon();
-
-    } else if (searchValue === '') {
+    } else if (search === "" && prevSearch !== "") {
       setIsSearchingLoading(true);
-      await loadProducts(searchValue);
+      await loadProducts('', pageNumber);
       disableLoadingAndHideEnterIcon();
+    } else {
+      setIsSearching(search.trim() !== "");
     }
+
   }
 
   const disableLoadingAndHideEnterIcon = () => {
@@ -41,6 +45,7 @@ function SearchProduct() {
           name="" id=""
           placeholder="Search product name or sku..."
           onKeyUp={searchProduct}
+          defaultValue={searchValue}
         />
         {/* <button className="text-xs border border-gray-300 px-1 py-0.5">Enter</button> */}
         {isSearching && <MdKeyboardReturn />}
