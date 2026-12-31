@@ -14,14 +14,15 @@ import CheckErrorStatus from "../utils/CheckErrorStatus.js";
 import { ClipLoader } from "react-spinners";
 import SearchProduct from "../components/Products/SearchProduct.jsx";
 import { ProductsContext } from "../context/Products/ProductsContext.jsx";
+import Paginate from "../components/Paginate.jsx";
 
-function ProductsPage() {
+function ProductsPage({ numberOfItems }) {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isBeingEdited, setIsBeingEdited] = useState(false);
-  // const [products, setProducts] = useState([]);
+  const [pageNumber, setPageNumber] = useState(1);
   const [isBeingDeleted, setIsBeingDeleted] = useState(false);
   const addProductModalRef = useRef(null);
   const deleteProductFormRef = useRef(null);
@@ -63,6 +64,10 @@ function ProductsPage() {
   }
 
 
+  const handleClickOnPaginate = (page) => {
+    setPageNumber(page);
+    loadProducts('', page);
+  }
 
   return (
     <section className="p-5 flex-1 space-y-5 bg-gray-50">
@@ -78,13 +83,14 @@ function ProductsPage() {
           <AddProductModal
             addProductModalRef={addProductModalRef}
             setIsModalOpen={setIsModalOpen}
+            pageNumber={pageNumber}
           />}
       </div>
 
       <SearchProduct />
 
       {/* TABLE FOR REGULAR VIEW */}
-      <div className="sm:block overflow-x-auto bg-white h-3/4 border border-gray-200">
+      <div className="sm:block overflow-x-auto bg-white h-content border border-gray-200">
         <table className="sm:w-full table-auto">
           <thead className="border-b border-gray-200 w-full ">
             <tr>
@@ -100,6 +106,7 @@ function ProductsPage() {
           <tbody className=" ">
             {(!isLoading && products.length > 0) ?
               products.map((product) =>
+
                 <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100">
                   <td className="p-3">
                     {product.product_name}
@@ -159,12 +166,19 @@ function ProductsPage() {
             {isLoading &&
               <tr className="">
                 <td colSpan={7} className="p-2">
-                  <Skeleton count={5} height={25} />
+                  <Skeleton count={10} height={25} />
                 </td>
               </tr>
             }
 
           </tbody>
+          <tfoot className="border-b border-gray-200">
+            <tr >
+              <td className="text-right p-2" colSpan={7} >
+                <Paginate numberOfItems={numberOfItems} event={handleClickOnPaginate} pageNumber={pageNumber} />
+              </td>
+            </tr>
+          </tfoot>
         </table>
       </div >
 

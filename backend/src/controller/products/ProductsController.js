@@ -2,7 +2,6 @@
 import { or } from '@prisma/orm-family-sql/orm-client';
 import { db } from '../../prisma/db.ts';
 import { matchedData } from 'express-validator';
-import { constants } from 'buffer';
 
 
 const flattenCategoryArray = (arr) => {
@@ -13,14 +12,16 @@ const flattenNotesArray = (arr) => {
   return arr.map((data) => data.product_notes).join();
 }
 
+
 const get_and_search = async (req, res) => {
 
-  const { value } = matchedData(req);
+  const { value, page } = matchedData(req);
+  const NUMBER_OF_DATA = 10;
+  const OFFSET = Math.ceil(NUMBER_OF_DATA * (page - 1));
 
-  let data = '';
 
-  if (!value)
-    data = await db.orm.public.Product
+  const data =
+    await db.orm.public.Product
       .orderBy((product) => product.createdAt.asc())
       .select(
         "id",
@@ -29,24 +30,26 @@ const get_and_search = async (req, res) => {
       )
       .include("category", (cat) => cat.select("product_category"))
       .include("notes", (note) => note.select("product_notes"))
-      .limit(10)
+      .where(
+        (product) =>
+          value
+            ? or(product.product_name.ilike(`%${value}%`),
+              product.product_sku.ilike(`%${value}%`))
+            : undefined)
+      .limit(NUMBER_OF_DATA)
+      .offset(OFFSET)
       .all();
 
-  if (value)
-    data =
-      await db.orm.public.Product
-        .orderBy((product) => product.createdAt.asc())
-        .select(
-          "id",
-          "product_name",
-          "product_sku",
-        )
-        .include("category", (cat) => cat.select("product_category"))
-        .include("notes", (note) => note.select("product_notes"))
-        .where((product) => or(product.product_name.ilike(`%${value}%`),
-          product.product_sku.ilike(`%${value}%`)))
-        .all();
 
+  const { numberOfItems } = await db.orm.public.Product.where(
+    (product) =>
+      value
+        ? or(product.product_name.ilike(`%${value}%`),
+          product.product_sku.ilike(`%${value}%`))
+        : undefined)
+    .aggregate((p) => ({
+      numberOfItems: p.count(),
+    }));
 
   const flattenData = data.map(({ id, product_name, product_sku, category, notes }) => {
     const product_category = flattenCategoryArray(category);
@@ -57,11 +60,11 @@ const get_and_search = async (req, res) => {
       product_name,
       product_sku,
       product_category,
-      product_notes
+      product_notes,
     });
   });
 
-  return res.status(200).json(flattenData);
+  return res.status(200).json({ flattenData, numberOfItems });
 }
 
 const getId = async (req, res) => {

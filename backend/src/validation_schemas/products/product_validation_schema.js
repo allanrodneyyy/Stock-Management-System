@@ -47,7 +47,14 @@ const searchProduct = {
     optional: true,
     isString: true,
     escape: true,
+    trim: true,
     errorMessage: 'Unable to search product'
+  },
+  page: {
+    isInt: true,
+    escape: true,
+    optional: true,
+    trim: true
   }
 }
 

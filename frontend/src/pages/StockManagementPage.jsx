@@ -12,9 +12,9 @@ import { ProductsContext } from '../context/Products/ProductsContext.jsx'
 function StockManagementPage() {
 
   const { loadProducts, products, isLoading } = useContext(ProductsContext);
-  useEffect(() => {
-    loadProducts();
-  }, [])
+  // useEffect(() => {
+  //   loadProducts();
+  // }, [])
 
   return (
     <>

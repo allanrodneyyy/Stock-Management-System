@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
 import { Route, Routes } from 'react-router'
@@ -15,17 +15,21 @@ function App() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const toast = new Toast();
+  // const [numberOfItems, setNumberOfItems] = useState(0);
+  const numberOfItems = useRef(0)
 
 
-  const loadProducts = async (searchValue = '') => {
-    const response = await axios.get(`/api/products?value=${searchValue.trim()}`)
+  const loadProducts = async (searchValue = '', page = 1) => {
+    setIsLoading(true);
+    const response = await axios.get(`/api/products?value=${searchValue.trim()}&page=${page}`)
       .catch(({ status }) => {
         CheckErrorStatus(status, toast);
       });
 
     if (response) {
       setIsLoading(false);
-      setProducts(response.data);
+      setProducts(response.data.flattenData);
+      numberOfItems.current = response.data.numberOfItems;
     }
   }
 
@@ -41,7 +45,7 @@ function App() {
           <ProductsContext value={{ loadProducts, products, setProducts, isLoading, setIsLoading }}>
             <Routes>
 
-              <Route path="products" element={<ProductsPage />} />
+              <Route path="products" element={<ProductsPage numberOfItems={numberOfItems} />} />
               <Route path="stocks" element={<StockManagementPage />} />
 
             </Routes>
