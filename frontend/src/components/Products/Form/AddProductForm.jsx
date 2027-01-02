@@ -31,7 +31,7 @@ function AddProductForm({ setIsModalOpen, productNameRef, productNameError, skuN
     <>
       <header className="mb-5">
         <section className="flex justify-between">
-          <p className="font-bold">Add New Product</p>
+          <p className="font-semibold">Add New Product</p>
           <button className="hover:cursor-pointer" onClick={handleCloseModal}>X</button>
         </section>
         {/* <section>

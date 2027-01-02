@@ -6,26 +6,36 @@ import theads from "../utils/Pages/StockManagement/StockTheads";
 import ActionButtons from "../components/Stock Management/ActionButtons";
 import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ProductsContext } from '../context/Products/ProductsContext.jsx'
+import AddStockModal from "../components/Stock Management/Modals/AddStockModal.jsx";
 
 function StockManagementPage() {
 
   const { loadProducts, products, isLoading } = useContext(ProductsContext);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const addModalRef = useRef(null);
+
   useEffect(() => {
     loadProducts();
-  }, [])
+  }, []);
+
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  }
 
   return (
     <>
-      <section className="p-5 flex-1 space-y-5 bg-gray-50">
+      <section className="p-5 flex-1 space-y-5 bg-gray-50 w-1/2">
         <div className="flex flex-row justify-between items-center flex-wrap gap-2">
           <div className="">
             <Title titleName={'Stock Management'} />
             <Subtitle subtitle={'Track and manage inventory across storages'} />
           </div>
 
-          <Buttons action={'add'} title={'Add Stock Record'} />
+          <Buttons action={'add'} title={'Add Stock Record'} event={handleOpenModal} />
         </div>
 
         <div className="flex justify-between flex-wrap items-center gap-2">
@@ -63,7 +73,7 @@ function StockManagementPage() {
             </thead>
 
             <tbody className="">
-              {(!isLoading && products.length > 0) ?
+              {/* {(!isLoading && products.length > 0) ?
                 products.map((product) =>
                   <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100">
                     <td className="p-3">
@@ -111,71 +121,16 @@ function StockManagementPage() {
                     <Skeleton count={5} height={25} />
                   </td>
                 </tr>
-              }
+              } */}
 
             </tbody>
           </table>
         </div >
 
-
-
-
-
-        {/*
-        TABLE FOR MOBILE VIEW
-      */}
-        {/* <div className="block sm:hidden overflow-x-auto w-full">
-        <table className="w-full table-auto">
-          <thead className="border border-gray-200 w-full">
-            <tr>
-              {theads.mobileView.map((thead) => {
-                return (
-                  <th key={thead.id} className={`text-sm sm:text-sm p-1 ${thead.align}`}>
-                    {thead.name}
-                  </th>)
-              })}
-            </tr>
-          </thead>
-          <tbody className="border border-gray-200">
-            {!isLoading && products.map((product) =>
-              <tr key={product.id} className="border-b border-gray-200  text-sm hover:bg-gray-100" >
-                <td className="p-2">
-                  {product.product_name}
-                </td>
-                <td className="text-center">
-                  <button className="border px-2 border-gray-200 font-semibold rounded-lg">
-                    {product.product_sku}
-                  </button>
-                </td>
-                <td className="p-2">
-                </td>
-                <td className="p-2 text-right">
-                  <div className="space-x-1.5">
-                    <button className="hover:cursor-pointer">Edit</button>
-                    <button className="hover:cursor-pointer"> Delete</button>
-                  </div>
-
-                </td>
-
-              </tr>
-
-            )}
-
-            {isLoading &&
-              <tr className="">
-                <td colSpan={4} className="p-2">
-                  <Skeleton count={5} height={25} />
-                </td>
-              </tr>
-            }
-          </tbody>
-
-        </table>
-
-      </div > */}
-
-
-
+        {isModalOpen &&
+          <AddStockModal
+            addModalRef={addModalRef}
+            setIsModalOpen={setIsModalOpen} />}
 
       </section >
     </>
